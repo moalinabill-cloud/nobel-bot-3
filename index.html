@@ -1129,7 +1129,7 @@
         sym: {
             storageKey: 'nobelBot_ch3_symScores',
             title: 'مسابقات تقارن',
-            guide: '<strong>راهنما:</strong><br>۱: به سوال درباره خط تقارن، تعداد مرکز تقارن یا تعداد قطر از هر رأس پاسخ بده.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
+            guide: '<strong>راهنما:</strong><br>۱: به سوال درباره تعداد خط تقارن یا تعداد مرکز تقارن شکل‌ها سریع پاسخ بده.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
         },
         angles: {
             storageKey: 'nobelBot_ch3_angleScores',
@@ -1554,7 +1554,7 @@
                 }
             ];
 
-            const qTypes = ['lines', 'center', 'diagVertex'];
+            const qTypes = ['lines', 'center'];
             let chosenShape = shapesPool[0];
             let chosenType = 'lines';
             let signature = '';
@@ -1603,36 +1603,6 @@
                 return {
                     q: `این شکل (${chosenShape.name}) چند مرکز تقارن دارد؟`,
                     html: `<div style="font-size:15px;">این شکل (<span style="color:var(--primary);">${chosenShape.name}</span>) چند مرکز تقارن دارد؟</div>${chosenShape.svg}`,
-                    opts,
-                    ans: ansText
-                };
-            }
-
-            if (chosenType === 'diagVertex') {
-                const correctVal = chosenShape.diagsPerVertex;
-                const optSet = new Set([correctVal]);
-                const candidates = shuffleArray([
-                    chosenShape.n,
-                    Math.max(0, chosenShape.n - 2),
-                    chosenShape.diagsTotal,
-                    correctVal + 1,
-                    correctVal + 2,
-                    Math.max(0, correctVal - 1)
-                ]);
-                for (let c of candidates) {
-                    if (optSet.size >= 4) break;
-                    if (!optSet.has(c)) optSet.add(c);
-                }
-                let extra = 1;
-                while (optSet.size < 4) {
-                    if (!optSet.has(extra)) optSet.add(extra);
-                    extra++;
-                }
-                const opts = shuffleArray(Array.from(optSet).map(v => `${toFa(v)} قطر`));
-                const ansText = `${toFa(correctVal)} قطر`;
-                return {
-                    q: `شکل زیر (${chosenShape.name}) از هر رأس چند قطر دارد؟`,
-                    html: `<div style="font-size:15px;">شکل زیر (<span style="color:var(--primary);">${chosenShape.name}</span>) از هر رأس چند قطر دارد؟</div>${chosenShape.svg}`,
                     opts,
                     ans: ansText
                 };
