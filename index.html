@@ -294,7 +294,6 @@
             border-color: rgba(79, 70, 229, 0.2);
         }
 
-        /* کادر راهنمای بشقاب شکسته دقیقاً هماهنگ با sieve-warning مرجع */
         .sieve-warning {
             background: rgba(255, 243, 205, 0.85);
             color: #856404;
@@ -835,10 +834,7 @@
 
 <div class="container">
     <div class="tabs">
-        <button type="button" id="tabBtnPyth" class="tab-btn active" onclick="switchTab('pyth')">
-            <i class="fa-solid fa-shapes"></i> فیثاغورس
-        </button>
-        <button type="button" id="tabBtnPoly" class="tab-btn" onclick="switchTab('poly')">
+        <button type="button" id="tabBtnPoly" class="tab-btn active" onclick="switchTab('poly')">
             <i class="fa-solid fa-draw-polygon"></i> چندضلعی‌ها
         </button>
         <button type="button" id="tabBtnSym" class="tab-btn" onclick="switchTab('sym')">
@@ -855,7 +851,7 @@
         </button>
     </div>
 
-    <!-- پنل تب جدید: توازی و تعامد -->
+    <!-- پنل تب: توازی و تعامد -->
     <div id="panelParallel" class="tab-panel">
         <div class="sieve-warning">
             <i class="fa-solid fa-ruler-combined" style="font-size: 20px; margin-left: 10px; margin-top: 3px; color: #d97706;"></i>
@@ -905,7 +901,7 @@
         <div class="result-box show-anim" id="parallelResultBox" style="display: block;"></div>
     </div>
 
-    <!-- پنل تب جدید: زوایای داخلی و خارجی -->
+    <!-- پنل تب: زوایای داخلی و خارجی -->
     <div id="panelAngles" class="tab-panel">
         <div class="mode-selector">
             <button type="button" id="angleSubBtnExt" class="mode-btn selected" onclick="setAngleSubMode('ext')">
@@ -929,33 +925,8 @@
         <div class="result-box" id="anglesResultBox"></div>
     </div>
 
-    <!-- پنل تب اول: فیثاغورس -->
-    <div id="panelPyth" class="tab-panel active">
-        <div class="mode-selector">
-            <button type="button" id="modeHyp" class="mode-btn selected" onclick="setMode('hyp')">
-                محاسبه وتر (دو ضلع قائم داریم)
-            </button>
-            <button type="button" id="modeLeg" class="mode-btn" onclick="setMode('leg')">
-                محاسبه ضلع قائم (وتر و یک ضلع داریم)
-            </button>
-        </div>
-
-        <div class="dual-inputs">
-            <div class="input-group">
-                <i class="fa-solid fa-ruler"></i>
-                <input type="text" id="sideA" placeholder="ضلع قائم اول (a)" onkeydown="if(event.key==='Enter') calculatePythagoras()">
-            </div>
-            <div class="input-group">
-                <i class="fa-solid fa-ruler-combined"></i>
-                <input type="text" id="sideB" placeholder="ضلع قائم دوم (b)" onkeydown="if(event.key==='Enter') calculatePythagoras()">
-            </div>
-        </div>
-
-        <div class="result-box" id="resultBox"></div>
-    </div>
-
-    <!-- پنل تب دوم: چندضلعی‌ها -->
-    <div id="panelPoly" class="tab-panel">
+    <!-- پنل تب: چندضلعی‌ها -->
+    <div id="panelPoly" class="tab-panel active">
         <div class="single-input-wrap">
             <i class="fa-solid fa-draw-polygon"></i>
             <input type="text" id="polySidesInput" placeholder="تعداد اضلاع چندضلعی (n) را وارد کنید (مثلاً 6 یا 123)" onkeydown="if(event.key==='Enter') calculatePolygon()">
@@ -964,7 +935,7 @@
         <div class="result-box" id="polyResultBox"></div>
     </div>
 
-    <!-- پنل تب سوم: تقارن -->
+    <!-- پنل تب: تقارن -->
     <div id="panelSym" class="tab-panel">
         <div class="mode-selector">
             <button type="button" id="symModeReg" class="mode-btn selected" onclick="setSymMode('reg')">
@@ -996,13 +967,13 @@
         <div class="result-box" id="symResultBox"></div>
     </div>
 
-    <!-- پنل تب چهارم: بشقاب شکسته -->
+    <!-- پنل تب: بشقاب شکسته -->
     <div id="panelPlate" class="tab-panel">
         <div class="sieve-warning">
             <i class="fa-solid fa-triangle-exclamation" style="font-size: 22px; margin-left: 12px; margin-top: 4px; color: #d97706;"></i>
             <div>
                 <strong>راهنما :</strong><br>
-                فرض کنید بشقابی از دست شما افتاده و شکسته. تکه ای که ضلع دارد را برمیداریم و چون نمیدانیم آن ظرف چند ضلعی بوده است ،  اندازه زاویه داخلی آن را محاسبه میکنیم .روش اینکه بفهمیم آن ظرف چند ضلعی بوده است به صورت زیر است :<br>
+                فرض کنید بشقابی از دست شما افتاده و شکسته. تکه ای که ضلع دارد را برمیداریم و چون نمیدانیم آن ظرف چند ضلعی بوده است ، اندازه زاویه داخلی آن را محاسبه میکنیم .روش اینکه بفهمیم آن ظرف چند ضلعی بوده است به صورت زیر است :<br>
                 <span style="direction: ltr; display: inline-block; font-weight: bold; color: var(--primary); margin-top: 4px; font-size: 15px;">180N-360 = مقدار زاویه n</span>
             </div>
         </div>
@@ -1016,8 +987,8 @@
     </div>
 
     <button type="button" class="main-action-btn" onclick="executeActiveTab()">
-        <i id="mainBtnIcon" class="fa-solid fa-calculator"></i>
-        <span id="mainBtnText">محاسبه ضلع سوم و رسم شکل</span>
+        <i id="mainBtnIcon" class="fa-solid fa-draw-polygon"></i>
+        <span id="mainBtnText">محاسبه زوایا، قطرها و رسم چندضلعی</span>
     </button>
 </div>
 
@@ -1033,7 +1004,7 @@
     </div>
 </div>
 
-<!-- پاپ‌آپ منوی تمرین (۵ بخش درخواستی فصل ۳) -->
+<!-- پاپ‌آپ منوی تمرین -->
 <div id="practiceMenuModal" class="modal-overlay" onclick="if(event.target===this) closePracticeMenuModal()">
     <div class="custom-modal-content">
         <h3 style="text-align: center; color: var(--primary); font-size: 23px; display: flex; justify-content: center; align-items: center; gap: 10px;">
@@ -1041,10 +1012,6 @@
         </h3>
         <p style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--text-muted); font-size: 14.5px;">موضوع مورد نظر خود را برای تمرین انتخاب کنید!</p>
         <div class="modal-cards-grid">
-            <div class="modal-card" onclick="openPracticeTopic('pyth')">
-                <i class="fa-solid fa-shapes" style="color: #eab308;"></i>
-                <h4>تمرین فیثاغورس</h4>
-            </div>
             <div class="modal-card" onclick="openPracticeTopic('sym')">
                 <i class="fa-solid fa-border-all" style="color: #06b6d4;"></i>
                 <h4>تمرین تقارن</h4>
@@ -1087,7 +1054,7 @@
     </div>
 </div>
 
-<!-- پاپ‌آپ منوی مسابقات (۵ بخش درخواستی فصل ۳) -->
+<!-- پاپ‌آپ منوی مسابقات -->
 <div id="compMenuModal" class="modal-overlay" onclick="if(event.target===this) closeCompMenuModal()">
     <div class="custom-modal-content">
         <h3 style="text-align: center; color: var(--primary); font-size: 23px; display: flex; justify-content: center; align-items: center; gap: 10px;">
@@ -1095,10 +1062,6 @@
         </h3>
         <p style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--text-muted); font-size: 14.5px;">با دوستان خود رقابت کنید و رکورد بزنید!</p>
         <div class="modal-cards-grid">
-            <div class="modal-card" onclick="openCompModal('pyth')">
-                <i class="fa-solid fa-trophy" style="color: #eab308;"></i>
-                <h4>مسابقات فیثاغورس</h4>
-            </div>
             <div class="modal-card" onclick="openCompModal('sym')">
                 <i class="fa-solid fa-trophy" style="color: #06b6d4;"></i>
                 <h4>مسابقات تقارن</h4>
@@ -1206,12 +1169,39 @@
         });
     }
 
+    // ================= اتصال زنده مسابقات به گوگل شیت =================
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyjnSp1tEXX1EGtptPBLgZ8xEXXd_BE9NEuUcAq6CuhfFtriyjLmxvtiCRF89F_92fM/exec";
+    const leaderboardCache = {};
+
+    async function syncLeaderboardFromSheet(col) {
+        try {
+            const res = await fetch(`${GOOGLE_SHEET_URL}?col=${encodeURIComponent(col)}`);
+            if (!res.ok) return;
+            const freshData = await res.json();
+            if (Array.isArray(freshData)) {
+                const uniqueMap = {};
+                freshData.forEach(item => {
+                    const key = item.phone ? normalizePhone(item.phone) : ('name_' + item.name);
+                    const incomingScore = Number(item.score) || 0;
+                    if (!uniqueMap[key] || incomingScore > uniqueMap[key].score) {
+                        uniqueMap[key] = { name: item.name, phone: item.phone || '', score: incomingScore };
+                    }
+                });
+                const cleaned = Object.values(uniqueMap).sort((a, b) => b.score - a.score);
+                leaderboardCache[col] = cleaned;
+                localStorage.setItem(col, JSON.stringify(cleaned));
+            }
+        } catch {}
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
         renderAllFAIcons(document);
+        Object.values(COMP_CONFIG).forEach(cfg => {
+            syncLeaderboardFromSheet(cfg.storageKey);
+        });
     });
 
-    let activeTab = 'pyth';
-    let calcMode = 'hyp';
+    let activeTab = 'poly';
     let symMode = 'reg';
     let symRotationDeg = 0;
     let angleSubMode = 'ext';
@@ -1253,7 +1243,7 @@
         'آفرین برای تو کمه'
     ];
 
-    let activePracKey = 'pyth';
+    let activePracKey = 'sym';
     let pracQIndex = 0;
     let pracCorrectTotal = 0;
     let currentPracAns = '';
@@ -1361,33 +1351,12 @@
         return [...arr].sort(() => Math.random() - 0.5);
     }
 
-    function getCompGeneralPolygonName(n) {
-        const map = {
-            3: 'مثلث',
-            4: 'چهارضلعی',
-            5: 'پنج‌ضلعی',
-            6: 'شش‌ضلعی',
-            7: 'هفت‌ضلعی',
-            8: 'هشت‌ضلعی',
-            9: 'نه‌ضلعی',
-            10: 'ده‌ضلعی',
-            11: 'یازده‌ضلعی',
-            12: 'دوازده‌ضلعی'
-        };
-        return map[n] || `${toFa(n)}-ضلعی`;
-    }
-
     // ================= منطق مسابقات ۶۰ ثانیه‌ای و جدول رتبه‌بندی =================
     const COMP_CONFIG = {
-        pyth: {
-            storageKey: 'nobelBot_ch3_pythScores',
-            title: 'مسابقات فیثاغورس',
-            guide: '<strong>راهنما:</strong><br>۱: با استفاده از رابطه فیثاغورس (a² + b² = c²) اندازه ضلع مجهول مثلث قائم‌الزاویه را پیدا کن.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
-        },
         sym: {
             storageKey: 'nobelBot_ch3_symScores',
             title: 'مسابقات تقارن',
-            guide: '<strong>راهنما:</strong><br>۱: به سوال درباره خط تقارن یا مرکز تقارن شکل‌ها سریع پاسخ بده.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
+            guide: '<strong>راهنما:</strong><br>۱: به سوال درباره خط تقارن شکل‌ها سریع پاسخ بده.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
         },
         angles: {
             storageKey: 'nobelBot_ch3_angleScores',
@@ -1406,7 +1375,7 @@
         }
     };
 
-    let activeCompKey = 'pyth';
+    let activeCompKey = 'sym';
     let compScore = 0;
     let compTimerInterval = null;
     let currentCompCorrectText = '';
@@ -1427,7 +1396,7 @@
         openCompMenuModal();
     }
 
-    function openCompModal(compKey) {
+    async function openCompModal(compKey) {
         activeCompKey = compKey;
         const cfg = COMP_CONFIG[compKey];
 
@@ -1440,11 +1409,22 @@
         document.getElementById('compGuide').innerHTML = cfg.guide;
         renderAllFAIcons(document.getElementById('genericCompModal'));
 
+        const cached = leaderboardCache[cfg.storageKey] || JSON.parse(localStorage.getItem(cfg.storageKey) || 'null');
+        if (cached) {
+            renderLeaderboard(cfg.storageKey, 'compTop10List', 'compMyRankBanner', 10);
+        } else {
+            document.getElementById('compTop10List').innerHTML = '<div style="padding:15px; text-align:center; color:var(--text-muted);">در حال دریافت رتبه‌ها از سرور...</div>';
+        }
+
+        await syncLeaderboardFromSheet(cfg.storageKey);
         renderLeaderboard(cfg.storageKey, 'compTop10List', 'compMyRankBanner', 10);
     }
 
     function getLeaderboardData(storageKey) {
         try {
+            if (Array.isArray(leaderboardCache[storageKey])) {
+                return [...leaderboardCache[storageKey]].sort((a, b) => b.score - a.score);
+            }
             const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
             return Array.isArray(raw) ? raw.sort((a, b) => b.score - a.score) : [];
         } catch {
@@ -1488,22 +1468,6 @@
     }
 
     function generateRandomCompQuestion(compKey) {
-        if (compKey === 'pyth') {
-            const triples = [
-                [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17],
-                [9, 12, 15], [7, 24, 25], [12, 16, 20], [10, 24, 26]
-            ];
-            const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
-            const askHyp = Math.random() > 0.45;
-            if (askHyp) {
-                const opts = shuffleArray([`${toFa(c)}`, `${toFa(a + b)}`, `${toFa(c + 2)}`, `${toFa(Math.max(1, c - 2))}`]);
-                return { q: `در یک مثلث قائم‌الزاویه، دو ضلع قائم ${toFa(a)} و ${toFa(b)} هستند. اندازه وتر کدام است؟`, opts, ans: `${toFa(c)}` };
-            } else {
-                const opts = shuffleArray([`${toFa(b)}`, `${toFa(c - a)}`, `${toFa(b + 2)}`, `${toFa(Math.max(1, b - 2))}`]);
-                return { q: `در یک مثلث قائم‌الزاویه، وتر ${toFa(c)} و یک ضلع قائم ${toFa(a)} است. ضلع قائم دیگر کدام است؟`, opts, ans: `${toFa(b)}` };
-            }
-        }
-
         if (compKey === 'sym') {
             const shapesPool = [
                 {
@@ -1602,7 +1566,6 @@
         }
 
         if (compKey === 'angles') {
-            // سطح متعادل و روان برای دانش‌آموزان هشتم
             const pool = [
                 { q: 'مجموع زاویه‌های داخلی مثلث چند درجه است؟', ans: '۱۸۰°', opts: ['۱۸۰°', '۳۶۰°', '۹۰°', '۵۴۰°'] },
                 { q: 'مجموع زاویه‌های داخلی چهارضلعی چند درجه است؟', ans: '۳۶۰°', opts: ['۳۶۰°', '۱۸۰°', '۵۴۰°', '۷۲۰°'] },
@@ -1626,32 +1589,21 @@
         if (compKey === 'parallel') {
             const givenVal = [40, 45, 50, 55, 60, 65, 70, 75, 110, 115, 120, 125, 130, 135, 140][Math.floor(Math.random() * 15)];
             const suppVal = 180 - givenVal;
-            // انتخاب تصادفی نوع رابطه: هم‌جهت/متبادله (مساوی) یا مجاور/مکمل (۱۸۰ منهای زاویه)
-            const relationType = Math.floor(Math.random() * 3); // 0: متبادله/هم‌جهت (مساوی), 1: مکمل روی خط اول, 2: مکمل روی خط دوم
+            const relationType = Math.floor(Math.random() * 3);
             const ansVal = (relationType === 0) ? givenVal : suppVal;
 
-            // همیشه دو خط موازی افقی با فاصله مناسب و اعداد بزرگ و خوانا
             const qPos = relationType === 0
-                ? { x: 185, y: 136 } // هم‌جهت (پایین-راست) مساوی با بالا-راست
-                : (relationType === 1 ? { x: 96, y: 42 } : { x: 112, y: 136 }); // مکمل با فاصله واضح
+                ? { x: 185, y: 136 }
+                : (relationType === 1 ? { x: 96, y: 42 } : { x: 112, y: 136 });
 
             const svgDiagram = `
             <svg viewBox="0 0 280 165" width="265" height="156" style="margin:8px auto 0; display:block;">
-                <!-- خط موازی اول (بالا) -->
                 <line x1="18" y1="54" x2="262" y2="54" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round"/>
                 <polyline points="236,49 245,54 236,59" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
-
-                <!-- خط موازی دوم (پایین) -->
                 <line x1="18" y1="112" x2="262" y2="112" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round"/>
                 <polyline points="236,107 245,112 236,117" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
-
-                <!-- خط مورب قطع‌کننده -->
                 <line x1="102" y1="14" x2="178" y2="152" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
-
-                <!-- زاویه معلوم (بالا-راست) با فاصله مناسب و فونت بزرگ -->
                 <text x="158" y="42" fill="#059669" font-size="18" font-weight="bold" style="paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;">${toFa(givenVal)}°</text>
-
-                <!-- زاویه مجهول (؟) با فاصله مناسب و فونت بزرگ -->
                 <text x="${qPos.x}" y="${qPos.y}" fill="#e11d48" font-size="21" font-weight="bold" style="paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;">؟</text>
             </svg>`;
 
@@ -1672,21 +1624,16 @@
             };
         }
 
-        // مسابقه بشقاب شکسته: انتخاب زاویه داخلی معتبر بین 60 تا 180 درجه
         const validNs = [3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36];
         const n = validNs[Math.floor(Math.random() * validNs.length)];
         const angle = ((n - 2) * 180) / n;
-
-        // ۱ گزینه خود جواب درست
         const correctStr = `${toFa(n)} ضلع`;
 
-        // ۲ گزینه نزدیک به جواب (با اختلاف ۱ یا ۲ ضلع)
         const nearCandidates = [n - 2, n - 1, n + 1, n + 2].filter(val => val >= 3 && val !== n);
         const shuffledNear = shuffleArray(nearCandidates);
         const near1 = shuffledNear[0];
         const near2 = shuffledNear[1] || (n + 3);
 
-        // ۱ گزینه کاملاً دور از جواب
         let far = n <= 12 ? n + 15 + Math.floor(Math.random() * 10) : Math.max(3, Math.floor(n / 3));
         if (far === n || far === near1 || far === near2) far = n + 25;
 
@@ -1805,6 +1752,7 @@
         data.push({ name, phone, score: bestScore });
         data.sort((a, b) => b.score - a.score);
 
+        leaderboardCache[storageKey] = data;
         localStorage.setItem(storageKey, JSON.stringify(data));
 
         const rank = data.findIndex(item => normalizePhone(item.phone) === phone) + 1;
@@ -1815,18 +1763,36 @@
 
         document.getElementById('compPhase3').style.display = 'none';
         document.getElementById('compPhase4').style.display = 'block';
+
+        // ارسال فوری امتیاز به گوگل شیت و همگام‌سازی مجدد
+        fetch(GOOGLE_SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ col: storageKey, name, phone, score: bestScore })
+        }).then(() => {
+            setTimeout(async () => {
+                await syncLeaderboardFromSheet(storageKey);
+                const latestData = getLeaderboardData(storageKey);
+                const latestRank = latestData.findIndex(item => normalizePhone(item.phone) === phone) + 1;
+                const latestMe = latestData.find(item => normalizePhone(item.phone) === phone);
+                if (latestRank > 0 && latestMe) {
+                    document.getElementById('compFinalRankHeading').innerText = `رتبه شما: ${toFa(latestRank)} از ${toFa(latestData.length)}`;
+                    document.getElementById('compUserSummaryBadge').innerText = `رتبه: ${toFa(latestRank)} | نام: ${latestMe.name} | بهترین رکورد: ${toFa(latestMe.score)}`;
+                    renderLeaderboard(storageKey, 'compFullLeaderboardList', null, 0);
+                }
+            }, 1500);
+        }).catch(() => {});
     }
 
     function switchTab(tabName) {
         activeTab = tabName;
-        document.getElementById('tabBtnPyth').classList.toggle('active', tabName === 'pyth');
         document.getElementById('tabBtnPoly').classList.toggle('active', tabName === 'poly');
         document.getElementById('tabBtnSym').classList.toggle('active', tabName === 'sym');
         document.getElementById('tabBtnAngles').classList.toggle('active', tabName === 'angles');
         document.getElementById('tabBtnParallel').classList.toggle('active', tabName === 'parallel');
         document.getElementById('tabBtnPlate').classList.toggle('active', tabName === 'plate');
 
-        document.getElementById('panelPyth').classList.toggle('active', tabName === 'pyth');
         document.getElementById('panelPoly').classList.toggle('active', tabName === 'poly');
         document.getElementById('panelSym').classList.toggle('active', tabName === 'sym');
         document.getElementById('panelAngles').classList.toggle('active', tabName === 'angles');
@@ -1844,10 +1810,7 @@
             mainBtn.style.display = 'flex';
         }
 
-        if (tabName === 'pyth') {
-            btnText.innerText = 'محاسبه ضلع سوم و رسم شکل';
-            btnIcon.className = 'fa-solid fa-calculator';
-        } else if (tabName === 'poly') {
+        if (tabName === 'poly') {
             btnText.innerText = 'محاسبه زوایا، قطرها و رسم چندضلعی';
             btnIcon.className = 'fa-solid fa-draw-polygon';
         } else if (tabName === 'sym') {
@@ -2053,9 +2016,7 @@
     });
 
     function executeActiveTab() {
-        if (activeTab === 'pyth') {
-            calculatePythagoras();
-        } else if (activeTab === 'poly') {
+        if (activeTab === 'poly') {
             calculatePolygon();
         } else if (activeTab === 'sym') {
             calculateSymmetry();
@@ -2237,170 +2198,7 @@
         return names[key] || `${label}-ضلعی منتظم`;
     }
 
-    // ================= ۱. فیثاغورس =================
-    function setMode(mode) {
-        calcMode = mode;
-        document.getElementById('modeHyp').classList.toggle('selected', mode === 'hyp');
-        document.getElementById('modeLeg').classList.toggle('selected', mode === 'leg');
-
-        const inputA = document.getElementById('sideA');
-        const inputB = document.getElementById('sideB');
-
-        if (mode === 'hyp') {
-            inputA.placeholder = "ضلع قائم اول (a)";
-            inputB.placeholder = "ضلع قائم دوم (b)";
-        } else {
-            inputA.placeholder = "اندازه وتر (c - بزرگ‌تر)";
-            inputB.placeholder = "اندازه ضلع قائم معلوم (a)";
-        }
-    }
-
-    function resetAll() {
-        document.getElementById('sideA').value = '';
-        document.getElementById('sideB').value = '';
-        const box = document.getElementById('resultBox');
-        box.classList.remove('show-anim');
-        box.style.display = 'none';
-        box.innerHTML = '';
-        document.getElementById('sideA').focus();
-    }
-
-    function renderDiagram(aVal, bVal, cVal) {
-        const maxLeg = Math.max(aVal, bVal);
-        const scale = maxLeg > 0 ? 105 / maxLeg : 1;
-        const w = Math.max(55, Math.min(115, bVal * scale));
-        const h = Math.max(55, Math.min(115, aVal * scale));
-
-        const x0 = 140;
-        const y0 = 160;
-        const x1 = x0 + w;
-        const y1 = y0;
-        const x2 = x0;
-        const y2 = y0 - h;
-
-        const dx = x2 - x1;
-        const dy = y2 - y1;
-        const nx = -dy;
-        const ny = dx;
-
-        const x3 = x2 + nx;
-        const y3 = y2 + ny;
-        const x4 = x1 + nx;
-        const y4 = y1 + ny;
-
-        const hypCenterX = (x1 + x2 + x3 + x4) / 4;
-        const hypCenterY = (y1 + y2 + y3 + y4) / 4;
-
-        const aSq = formatNum(aVal * aVal);
-        const bSq = formatNum(bVal * bVal);
-        const cSq = formatNum(cVal * cVal);
-
-        return `
-        <div class="visual-box">
-            <svg viewBox="0 0 380 285" width="100%" style="max-width: 360px; height: auto; overflow: visible;">
-                <rect x="${x0 - h}" y="${y2}" width="${h}" height="${h}" fill="rgba(79, 70, 229, 0.14)" stroke="#4f46e5" stroke-width="2" rx="4"/>
-                <text x="${x0 - h/2}" y="${y2 + h/2}" text-anchor="middle" dominant-baseline="middle" fill="#4f46e5" font-size="11" font-weight="bold">a² = ${aSq}</text>
-
-                <rect x="${x0}" y="${y0}" width="${w}" height="${w}" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2" rx="4"/>
-                <text x="${x0 + w/2}" y="${y0 + w/2}" text-anchor="middle" dominant-baseline="middle" fill="#059669" font-size="11" font-weight="bold">b² = ${bSq}</text>
-
-                <polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3} ${x4},${y4}" fill="rgba(225, 29, 72, 0.12)" stroke="#e11d48" stroke-width="2"/>
-                <text x="${hypCenterX}" y="${hypCenterY}" text-anchor="middle" dominant-baseline="middle" fill="#e11d48" font-size="11" font-weight="bold">c² = ${cSq}</text>
-
-                <polygon points="${x0},${y0} ${x1},${y1} ${x2},${y2}" fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="3"/>
-                <polyline points="${x0 + 14},${y0} ${x0 + 14},${y0 - 14} ${x0},${y0 - 14}" fill="none" stroke="#e11d48" stroke-width="2"/>
-
-                <text x="${x0 - 8}" y="${y0 - h/2}" text-anchor="end" fill="#1e1b4b" font-size="12" font-weight="bold">a = ${formatNum(aVal)}</text>
-                <text x="${x0 + w/2}" y="${y0 - 6}" text-anchor="middle" fill="#1e1b4b" font-size="12" font-weight="bold">b = ${formatNum(bVal)}</text>
-                <text x="${(x1 + x2)/2 + 12}" y="${(y1 + y2)/2 - 8}" text-anchor="start" fill="#e11d48" font-size="12" font-weight="bold">c = ${formatNum(cVal)}</text>
-            </svg>
-
-            <div class="visual-caption">
-                <i class="fa-solid fa-shapes" style="color: var(--primary); margin-left: 6px;"></i>
-                <strong>توضیح تصویری شکل بالا:</strong><br>
-                در هر مثلث قائم‌الزاویه، اگر روی هر سه ضلع یک مربع بسازیم، مساحت مربعِ روی وتر (<b style="color:#e11d48;">${cSq}</b>) دقیقاً برابر است با مجموع مساحت دو مربعِ دیگر (<b style="color:#4f46e5;">${aSq}</b> + <b style="color:#059669;">${bSq}</b>).
-            </div>
-        </div>
-        `;
-    }
-
-    function calculatePythagoras() {
-        const raw1 = cleanNumber(document.getElementById('sideA').value);
-        const raw2 = cleanNumber(document.getElementById('sideB').value);
-        const box = document.getElementById('resultBox');
-
-        const headerHTML = `
-            <div class="result-header">
-                <div class="result-title"><i class="fa-solid fa-check-double"></i> نتیجه و راه‌حل فیثاغورس:</div>
-                <button type="button" class="reset-btn" onclick="resetAll()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
-            </div>
-        `;
-
-        const v1 = parseFloat(raw1);
-        const v2 = parseFloat(raw2);
-
-        if (isNaN(v1) || isNaN(v2) || v1 <= 0 || v2 <= 0) {
-            box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> لطفاً اندازه هر دو ضلع را به صورت عدد مثبت معتبر وارد کنید.</div>`;
-            showBox(box);
-            return;
-        }
-
-        let aVal, bVal, cVal, solutionHTML;
-
-        if (calcMode === 'hyp') {
-            aVal = v1;
-            bVal = v2;
-            const cSquared = (aVal * aVal) + (bVal * bVal);
-            cVal = Math.sqrt(cSquared);
-
-            solutionHTML = `
-                <div>اندازه ضلع سوم (<b>وتر مثلث</b>) برابر است با:</div>
-                <div style="font-size: 26px; color: var(--primary); text-align: center; font-weight: bold; margin: 10px 0;">
-                    c = ${formatNum(cVal)}
-                </div>
-                <div class="step-card">
-                    <strong>راه‌حل تشریحی (قضیه فیثاغورس):</strong><br>
-                    مجموع توان دوم دو ضلع زاویه قائمه برابر است با توان دوم وتر:<br>
-                    <div style="direction: ltr; text-align: center; font-weight: bold; margin-top: 6px; color: var(--primary);">
-                        c² = a² + b² <br>
-                        c² = (${formatNum(aVal)})² + (${formatNum(bVal)})² = ${formatNum(aVal * aVal)} + ${formatNum(bVal * bVal)} = ${formatNum(cSquared)} <br>
-                        c = √${formatNum(cSquared)} = ${formatNum(cVal)}
-                    </div>
-                </div>
-            `;
-        } else {
-            if (v1 <= v2) {
-                box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> در مثلث قائم‌الزاویه، <b>وتر (عدد اول)</b> باید بزرگ‌تر از ضلع قائم (عدد دوم) باشد.</div>`;
-                showBox(box);
-                return;
-            }
-            cVal = v1;
-            aVal = v2;
-            const bSquared = (cVal * cVal) - (aVal * aVal);
-            bVal = Math.sqrt(bSquared);
-
-            solutionHTML = `
-                <div>اندازه ضلع سوم (<b>ضلع قائم مجهول</b>) برابر است با:</div>
-                <div style="font-size: 26px; color: var(--success); text-align: center; font-weight: bold; margin: 10px 0;">
-                    b = ${formatNum(bVal)}
-                </div>
-                <div class="step-card">
-                    <strong>راه‌حل تشریحی (قضیه فیثاغورس):</strong><br>
-                    چون مجموع توان دوم دو ضلع قائم برابر توان دوم وتر است، برای یافتن ضلع قائم مجهول داریم:<br>
-                    <div style="direction: ltr; text-align: center; font-weight: bold; margin-top: 6px; color: var(--primary);">
-                        a² + b² = c²  ⇒  b² = c² - a² <br>
-                        b² = (${formatNum(cVal)})² - (${formatNum(aVal)})² = ${formatNum(cVal * cVal)} - ${formatNum(aVal * aVal)} = ${formatNum(bSquared)} <br>
-                        b = √${formatNum(bSquared)} = ${formatNum(bVal)}
-                    </div>
-                </div>
-            `;
-        }
-
-        box.innerHTML = headerHTML + solutionHTML + renderDiagram(aVal, bVal, cVal);
-        showBox(box);
-    }
-
-    // ================= ۲. چندضلعی‌ها (رسم واقعی چندضلعی بدون تبدیل به دایره) =================
+    // ================= ۱. چندضلعی‌ها =================
     function resetPolygon() {
         document.getElementById('polySidesInput').value = '';
         const box = document.getElementById('polyResultBox');
@@ -2547,7 +2345,7 @@
         showBox(box);
     }
 
-    // ================= ۳. تقارن (رسم واقعی دقیقاً n ضلع و n خط تقارن بدون تبدیل به دایره) =================
+    // ================= ۳. تقارن =================
     function setSymMode(mode) {
         symMode = mode;
         document.getElementById('symModeReg').classList.toggle('selected', mode === 'reg');
