@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نوبل بات - دستیار هوشمند ریاضی هشتم (فصل ۳)</title>
+    <style>
+        @font-face {
+            font-family: 'iranyekan';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/iran-yekan-font@v1.0.0/dist/IRANYekanWebRegular.woff2') format('woff2'),
+                 url('https://cdn.fontcdn.ir/Font/Persian/IRANYekan/IRANYekanWebRegular.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'iranyekan';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/iran-yekan-font@v1.0.0/dist/IRANYekanWebBold.woff2') format('woff2'),
+                 url('https://cdn.fontcdn.ir/Font/Persian/IRANYekan/IRANYekanWebBold.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --text-dark: #1e1b4b;
+            --text-muted: #6b7280;
+            --success: #10b981;
+            --danger: #e11d48;
+        }
+
+        *, *::before, *::after, body, button, input, select, textarea, h1, h2, h3, h4, p, span, div {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'iranyekan', Tahoma, sans-serif !important;
+        }
+
+        i[class*="fa-"] {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            font-style: normal;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        i[class*="fa-"] svg.fa-inline-svg {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            display: block;
+            overflow: visible;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #e0e7ff, #c7d2fe, #a5b4fc, #818cf8);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-dark);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 650px;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .header-center {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .header-center h1 {
+            color: var(--primary);
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .header-center h1 i {
+            animation: botPulse 2s infinite ease-in-out;
+            transform-origin: center bottom;
+        }
+
+        @keyframes botPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-10deg); }
+            50% { transform: scale(1.15) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(10deg); }
+        }
+
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-size: 16px;
+            width: 160px;
+        }
+
+        .comp-btn {
+            background: #112BB8;
+            box-shadow: 0 6px 15px rgba(17, 43, 184, 0.38);
+        }
+        .comp-btn:hover { background: #0d2191; transform: translateY(-3px); }
+
+        .practice-btn {
+            background: #7C63F5;
+            box-shadow: 0 6px 15px rgba(124, 99, 245, 0.38);
+        }
+        .practice-btn:hover { background: #674ce8; transform: translateY(-3px); }
+
+        @media (max-width: 400px) {
+            .action-btn { width: 140px; font-size: 14px; padding: 12px 14px; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.68);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(31, 38, 135, 0.2);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 8px;
+            border-radius: 16px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 1 1 0;
+            min-width: 82px;
+            padding: 10px 6px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--text-muted);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: normal;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn i { font-size: 20px; transition: transform 0.3s; }
+        .tab-btn:hover { color: var(--primary); }
+        .tab-btn:hover i { transform: scale(1.15) translateY(-2px); }
+        .tab-btn.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.15);
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active {
+            display: block;
+            animation: slideUpFade 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(15px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid rgba(79, 70, 229, 0.2);
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 13px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .mode-btn.selected {
+            border-color: var(--primary);
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+        }
+
+        .dual-inputs {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-group, .single-input-wrap {
+            position: relative;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .input-group i, .single-input-wrap i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .input-group input, .single-input-wrap input, .shape-select {
+            width: 100%;
+            padding: 15px 44px 15px 15px;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.82);
+            color: var(--text-dark);
+            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .input-group input:focus, .single-input-wrap input:focus, .shape-select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 15px rgba(79, 70, 229, 0.2);
+        }
+
+        .shape-select {
+            cursor: pointer;
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        /* کادر راهنمای بشقاب شکسته دقیقاً هماهنگ با sieve-warning مرجع */
+        .sieve-warning {
+            background: rgba(255, 243, 205, 0.85);
+            color: #856404;
+            padding: 15px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            border-right: 4px solid #f59e0b;
+            line-height: 1.9;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+        }
+
+        .result-box {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px dashed rgba(79, 70, 229, 0.4);
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .result-box.show-anim {
+            display: block;
+            animation: springPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+        }
+
+        @keyframes springPop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(79, 70, 229, 0.15);
+            padding-bottom: 10px;
+        }
+
+        .result-title {
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+        }
+
+        .reset-btn {
+            background: rgba(225, 29, 72, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(225, 29, 72, 0.2);
+            padding: 6px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .step-card {
+            background: rgba(79, 70, 229, 0.06);
+            border-right: 4px solid var(--primary);
+            padding: 13px 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .poly-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .stat-item {
+            background: rgba(79, 70, 229, 0.06);
+            border: 1px solid rgba(79, 70, 229, 0.16);
+            border-radius: 12px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-val {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .visual-box {
+            margin-top: 16px;
+            padding: 16px;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            text-align: center;
+        }
+
+        .svg-viewport {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            overflow: visible;
+            border-radius: 14px;
+            background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            position: relative;
+        }
+
+        .visual-caption {
+            margin-top: 12px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            color: var(--text-dark);
+            line-height: 1.8;
+            text-align: right;
+            border: 1px solid #e2e8f0;
+        }
+
+        .rotate-test-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: all 0.25s;
+        }
+
+        .rotate-test-btn:hover { transform: translateY(-2px); }
+
+        .sym-rotate-group {
+            transition: transform 1.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: 210px 210px;
+        }
+
+        .sym-special-rotate-group {
+            transition: transform 1.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: 200px 140px;
+        }
+
+        @keyframes pulseCenterDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        .center-dot-anim {
+            animation: pulseCenterDot 1.6s infinite ease-in-out;
+        }
+
+        .plates-compare-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            align-items: center;
+        }
+
+        .plate-card {
+            background: #f8fafc;
+            border: 1px solid rgba(79, 70, 229, 0.16);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .plate-card-title {
+            font-size: 12.5px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .main-action-btn {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+            overflow: hidden;
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+
+        .main-action-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .main-action-btn:hover { transform: translateY(-3px); }
+        .main-action-btn:active { transform: translateY(1px); }
+
+        .main-footer {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 20px;
+        }
+
+        .modal-card-box {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 28px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(31, 38, 135, 0.25);
+            border: 1px solid #fff;
+            animation: springPop 0.35s ease-out forwards;
+        }
+
+        .custom-modal-content {
+            background: #f1f5f9;
+            padding: 30px 24px;
+            border-radius: 28px;
+            width: 94%;
+            max-width: 440px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            color: var(--text-dark);
+            animation: springPop 0.35s ease-out forwards;
+        }
+
+        .modal-cards-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            padding: 26px 18px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .modal-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.14);
+            background: #ffffff;
+        }
+
+        .modal-card i {
+            font-size: 2.7em;
+            margin-bottom: 0;
+        }
+
+        .modal-card h4 {
+            font-size: 16.5px !important;
+            font-weight: bold;
+            color: #1e293b !important;
+        }
+
+        .btn-red {
+            background: #e11d48;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-red:hover { background: #be123c; }
+
+        .btn-green {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        .btn-green:hover { background: #059669; }
+        .btn-green:disabled { background: #9ca3af; cursor: not-allowed; }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05em;
+            font-weight: bold;
+            margin-bottom: 16px;
+            background: rgba(79, 70, 229, 0.1);
+            padding: 12px 15px;
+            border-radius: 12px;
+            color: var(--primary);
+        }
+
+        .question-box {
+            border: 2px dashed rgba(79, 70, 229, 0.3);
+            padding: 16px;
+            border-radius: 15px;
+            font-size: 1.15em;
+            margin-bottom: 16px;
+            text-align: center;
+            background: #fff;
+            line-height: 1.7;
+            font-weight: bold;
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 440px) {
+            .game-options { grid-template-columns: 1fr; }
+        }
+
+        .game-btn {
+            padding: 14px 12px;
+            font-size: 1.05em;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            border: 2px solid rgba(79, 70, 229, 0.2);
+            background: #fff;
+            color: var(--text-dark);
+            transition: all 0.2s;
+        }
+        .game-btn:hover { background: rgba(79, 70, 229, 0.06); border-color: var(--primary); }
+        .correct-ans { background-color: var(--success) !important; border-color: #059669 !important; color: #fff !important; }
+        .wrong-ans { background-color: #e11d48 !important; border-color: #be123c !important; color: #fff !important; }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            font-size: 16px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+            background: #fff;
+        }
+        .modal-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(79, 70, 229, 0.1); }
+
+        .phone-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .comp-guide {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 14px;
+            color: #856404;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-align: right;
+            line-height: 1.8;
+            font-size: 13.5px;
+        }
+
+        .my-rank-banner {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(79, 70, 229, 0.12);
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            color: var(--primary);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            background: #fff;
+            border: 1px solid rgba(79, 70, 229, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .table-header, .table-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 11px 15px;
+            border-bottom: 1px solid rgba(79, 70, 229, 0.1);
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+        .table-header { background: rgba(79, 70, 229, 0.08); font-weight: bold; color: var(--primary); }
+        .table-row:last-child { border-bottom: none; }
+
+        .modal-close-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.25s;
+        }
+
+        .modal-close-btn:hover { background: var(--primary-hover); }
+
+        @media (max-width: 480px) {
+            .dual-inputs, .mode-selector { flex-direction: column; gap: 8px; }
+            .poly-stats-grid, .plates-compare-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-center">
+        <h1><i class="fa-solid fa-robot"></i> نوبل بات</h1>
+    </div>
+    <div class="header-buttons">
+        <button type="button" class="action-btn comp-btn" onclick="openCompMenuModal()">
+            مسابقات <i class="fa-solid fa-gamepad"></i>
+        </button>
+        <button type="button" class="action-btn practice-btn" onclick="openPracticeMenuModal()">
+            <i class="fa-solid fa-dumbbell"></i> تمرین
+        </button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button type="button" id="tabBtnPyth" class="tab-btn active" onclick="switchTab('pyth')">
+            <i class="fa-solid fa-shapes"></i> فیثاغورس
+        </button>
+        <button type="button" id="tabBtnPoly" class="tab-btn" onclick="switchTab('poly')">
+            <i class="fa-solid fa-draw-polygon"></i> چندضلعی‌ها
+        </button>
+        <button type="button" id="tabBtnSym" class="tab-btn" onclick="switchTab('sym')">
+            <i class="fa-solid fa-border-all"></i> تقارن
+        </button>
+        <button type="button" id="tabBtnAngles" class="tab-btn" onclick="switchTab('angles')">
+            <i class="fa-solid fa-compass-drafting"></i> زوایای داخلی<br>و خارجی
+        </button>
+        <button type="button" id="tabBtnParallel" class="tab-btn" onclick="switchTab('parallel')">
+            <i class="fa-solid fa-ruler-combined"></i> توازی<br>و تعامد
+        </button>
+        <button type="button" id="tabBtnPlate" class="tab-btn" onclick="switchTab('plate')">
+            <i class="fa-solid fa-puzzle-piece"></i> بشقاب<br>شکسته
+        </button>
+    </div>
+
+    <!-- پنل تب جدید: توازی و تعامد -->
+    <div id="panelParallel" class="tab-panel">
+        <div class="sieve-warning">
+            <i class="fa-solid fa-ruler-combined" style="font-size: 20px; margin-left: 10px; margin-top: 3px; color: #d97706;"></i>
+            <div>
+                <strong>راهنمای تعاملی توازی و تعامد:</strong><br>
+                دایره قرمز روی خط مورب را بگیرید و بکشید (یا از نوار لغزنده زیر شکل استفاده کنید) تا زاویه خط مورب تغییر کند و اندازه تمام <b>۸ زاویه</b> به صورت زنده محاسبه شود.
+            </div>
+        </div>
+
+        <div class="visual-box" style="margin-top: 0; margin-bottom: 16px; padding: 14px 10px;">
+            <div class="svg-viewport" style="max-width: 100%; width: 100%; touch-action: none; user-select: none; padding: 6px;">
+                <svg id="parallelSvg" viewBox="0 0 420 390" width="100%" style="height: auto; min-height: 325px; display: block; cursor: grab;">
+                    <!-- دو خط موازی افقی -->
+                    <line x1="10" y1="138" x2="410" y2="138" stroke="#4f46e5" stroke-width="4.4" stroke-linecap="round"/>
+                    <text x="24" y="125" fill="#4f46e5" font-size="16" font-weight="bold">d₁</text>
+                    <polyline points="200,130 212,138 200,146" fill="none" stroke="#4f46e5" stroke-width="3"/>
+
+                    <line x1="10" y1="252" x2="410" y2="252" stroke="#4f46e5" stroke-width="4.4" stroke-linecap="round"/>
+                    <text x="24" y="239" fill="#4f46e5" font-size="16" font-weight="bold">d₂</text>
+                    <polyline points="200,244 212,252 200,260" fill="none" stroke="#4f46e5" stroke-width="3"/>
+
+                    <!-- خط مورب قابل تغییر -->
+                    <line id="transversalLine" x1="140" y1="22" x2="280" y2="368" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                    <text id="transversalLabel" x="130" y="32" fill="#0f172a" font-size="16" font-weight="bold">L</text>
+
+                    <!-- نشانگر تعامد در صورت 90 درجه بودن -->
+                    <g id="perpMarkers" style="display:none;">
+                        <polyline points="210,120 228,120 228,138" fill="none" stroke="#10b981" stroke-width="2.8"/>
+                        <polyline points="210,234 228,234 228,252" fill="none" stroke="#10b981" stroke-width="2.8"/>
+                    </g>
+
+                    <!-- برچسب ۸ زاویه روی شکل -->
+                    <g id="parallelAnglesOverlay"></g>
+
+                    <!-- دستگیره دایره قرمز روی خط مورب -->
+                    <circle id="redDragHandle" cx="152" cy="48" r="15.5" fill="#e11d48" stroke="#ffffff" stroke-width="3.4" style="cursor: pointer; filter: drop-shadow(0 3px 7px rgba(225,29,72,0.48));"/>
+                </svg>
+            </div>
+
+            <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px; padding: 0 6px;">
+                <span style="font-size: 13px; font-weight: bold; color: var(--text-muted);">زاویه خط مورب:</span>
+                <input type="range" id="parallelAngleSlider" min="1" max="179" value="60" style="flex: 1; accent-color: #e11d48; cursor: pointer;" oninput="setTransversalAngle(parseFloat(this.value))">
+                <span id="parallelAngleBadge" style="font-weight: bold; color: #e11d48; min-width: 50px; font-size: 14.5px; direction: ltr;">60°</span>
+            </div>
+        </div>
+
+        <div class="result-box show-anim" id="parallelResultBox" style="display: block;"></div>
+    </div>
+
+    <!-- پنل تب جدید: زوایای داخلی و خارجی -->
+    <div id="panelAngles" class="tab-panel">
+        <div class="mode-selector">
+            <button type="button" id="angleSubBtnExt" class="mode-btn selected" onclick="setAngleSubMode('ext')">
+                زوایای خارجی
+            </button>
+            <button type="button" id="angleSubBtnInt" class="mode-btn" onclick="setAngleSubMode('int')">
+                زوایای داخلی
+            </button>
+        </div>
+
+        <div id="angleExtWrap" class="single-input-wrap">
+            <i class="fa-solid fa-hashtag"></i>
+            <input type="text" id="extSidesInput" placeholder="تعداد اضلاع چندضلعی (n) را وارد کنید (مثلاً 6 یا 12)" onkeydown="if(event.key==='Enter') calculateAnglesSection()">
+        </div>
+
+        <div id="angleIntWrap" class="single-input-wrap" style="display:none;">
+            <i class="fa-solid fa-hashtag"></i>
+            <input type="text" id="intSidesInput" placeholder="تعداد اضلاع چندضلعی (n) را وارد کنید (مثلاً 6 یا 12)" onkeydown="if(event.key==='Enter') calculateAnglesSection()">
+        </div>
+
+        <div class="result-box" id="anglesResultBox"></div>
+    </div>
+
+    <!-- پنل تب اول: فیثاغورس -->
+    <div id="panelPyth" class="tab-panel active">
+        <div class="mode-selector">
+            <button type="button" id="modeHyp" class="mode-btn selected" onclick="setMode('hyp')">
+                محاسبه وتر (دو ضلع قائم داریم)
+            </button>
+            <button type="button" id="modeLeg" class="mode-btn" onclick="setMode('leg')">
+                محاسبه ضلع قائم (وتر و یک ضلع داریم)
+            </button>
+        </div>
+
+        <div class="dual-inputs">
+            <div class="input-group">
+                <i class="fa-solid fa-ruler"></i>
+                <input type="text" id="sideA" placeholder="ضلع قائم اول (a)" onkeydown="if(event.key==='Enter') calculatePythagoras()">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-ruler-combined"></i>
+                <input type="text" id="sideB" placeholder="ضلع قائم دوم (b)" onkeydown="if(event.key==='Enter') calculatePythagoras()">
+            </div>
+        </div>
+
+        <div class="result-box" id="resultBox"></div>
+    </div>
+
+    <!-- پنل تب دوم: چندضلعی‌ها -->
+    <div id="panelPoly" class="tab-panel">
+        <div class="single-input-wrap">
+            <i class="fa-solid fa-draw-polygon"></i>
+            <input type="text" id="polySidesInput" placeholder="تعداد اضلاع چندضلعی (n) را وارد کنید (مثلاً 6 یا 123)" onkeydown="if(event.key==='Enter') calculatePolygon()">
+        </div>
+
+        <div class="result-box" id="polyResultBox"></div>
+    </div>
+
+    <!-- پنل تب سوم: تقارن -->
+    <div id="panelSym" class="tab-panel">
+        <div class="mode-selector">
+            <button type="button" id="symModeReg" class="mode-btn selected" onclick="setSymMode('reg')">
+                چندضلعی منتظم (n-ضلعی بدون محدودیت)
+            </button>
+            <button type="button" id="symModeSpec" class="mode-btn" onclick="setSymMode('spec')">
+                اشکال خاص کتاب درسی
+            </button>
+        </div>
+
+        <div id="symRegWrap" class="single-input-wrap">
+            <i class="fa-solid fa-hashtag"></i>
+            <input type="text" id="symSidesInput" placeholder="تعداد اضلاع چندضلعی منتظم (مثلاً 5، 8 یا 123)" onkeydown="if(event.key==='Enter') calculateSymmetry()">
+        </div>
+
+        <div id="symSpecWrap" class="single-input-wrap" style="display:none;">
+            <i class="fa-solid fa-shapes"></i>
+            <select id="symSpecSelect" class="shape-select" onchange="calculateSymmetry()">
+                <option value="parallelogram">متوازی‌الأضلاع</option>
+                <option value="isosceles_trapezoid">ذوزنقه متساوی‌الساقین</option>
+                <option value="right_trapezoid">ذوزنقه قائم‌الزاویه</option>
+                <option value="rhombus">لوزی</option>
+                <option value="rectangle">مستطیل</option>
+                <option value="isosceles_triangle">مثلث متساوی‌الساقین</option>
+                <option value="scalene_poly">چندضلعی نامنظم دلخواه</option>
+            </select>
+        </div>
+
+        <div class="result-box" id="symResultBox"></div>
+    </div>
+
+    <!-- پنل تب چهارم: بشقاب شکسته -->
+    <div id="panelPlate" class="tab-panel">
+        <div class="sieve-warning">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 22px; margin-left: 12px; margin-top: 4px; color: #d97706;"></i>
+            <div>
+                <strong>راهنما :</strong><br>
+                فرض کنید بشقابی از دست شما افتاده و شکسته. تکه ای که ضلع دارد را برمیداریم و چون نمیدانیم آن ظرف چند ضلعی بوده است ،  اندازه زاویه داخلی آن را محاسبه میکنیم .روش اینکه بفهمیم آن ظرف چند ضلعی بوده است به صورت زیر است :<br>
+                <span style="direction: ltr; display: inline-block; font-weight: bold; color: var(--primary); margin-top: 4px; font-size: 15px;">180N-360 = مقدار زاویه n</span>
+            </div>
+        </div>
+
+        <div class="single-input-wrap">
+            <i class="fa-solid fa-compass-drafting"></i>
+            <input type="text" id="plateAngleInput" placeholder="اندازه زاویه داخلی تکه بشقاب را وارد کنید (مثلاً 135)" onkeydown="if(event.key==='Enter') calculateBrokenPlate()">
+        </div>
+
+        <div class="result-box" id="plateResultBox"></div>
+    </div>
+
+    <button type="button" class="main-action-btn" onclick="executeActiveTab()">
+        <i id="mainBtnIcon" class="fa-solid fa-calculator"></i>
+        <span id="mainBtnText">محاسبه ضلع سوم و رسم شکل</span>
+    </button>
+</div>
+
+<footer class="main-footer">Powered by M.Ali. Nabil</footer>
+
+<!-- مودال اطلاع‌رسانی عمومی -->
+<div id="infoModalOverlay" class="modal-overlay" onclick="if(event.target===this) closeInfoModal()">
+    <div class="modal-card-box">
+        <div id="infoModalIcon" style="font-size: 42px; color: var(--primary); margin-bottom: 12px;"></div>
+        <h3 id="infoModalTitle" style="color: var(--primary); font-size: 20px; margin-bottom: 10px;"></h3>
+        <p id="infoModalDesc" style="color: var(--text-muted); font-size: 14.5px; line-height: 1.8;"></p>
+        <button type="button" class="modal-close-btn" onclick="closeInfoModal()">متوجه شدم</button>
+    </div>
+</div>
+
+<!-- پاپ‌آپ منوی تمرین (۵ بخش درخواستی فصل ۳) -->
+<div id="practiceMenuModal" class="modal-overlay" onclick="if(event.target===this) closePracticeMenuModal()">
+    <div class="custom-modal-content">
+        <h3 style="text-align: center; color: var(--primary); font-size: 23px; display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-dumbbell"></i> بخش تمرین‌های نوبل بات
+        </h3>
+        <p style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--text-muted); font-size: 14.5px;">موضوع مورد نظر خود را برای تمرین انتخاب کنید!</p>
+        <div class="modal-cards-grid">
+            <div class="modal-card" onclick="openPracticeTopic('pyth')">
+                <i class="fa-solid fa-shapes" style="color: #eab308;"></i>
+                <h4>تمرین فیثاغورس</h4>
+            </div>
+            <div class="modal-card" onclick="openPracticeTopic('sym')">
+                <i class="fa-solid fa-border-all" style="color: #06b6d4;"></i>
+                <h4>تمرین تقارن</h4>
+            </div>
+            <div class="modal-card" onclick="openPracticeTopic('angles')">
+                <i class="fa-solid fa-compass-drafting" style="color: #10b981;"></i>
+                <h4>تمرین زوایا داخلی و خارجی</h4>
+            </div>
+            <div class="modal-card" onclick="openPracticeTopic('parallel')">
+                <i class="fa-solid fa-draw-polygon" style="color: #e11d48;"></i>
+                <h4>تمرین توازی و تعامد</h4>
+            </div>
+            <div class="modal-card" onclick="openPracticeTopic('brokenPlate')">
+                <i class="fa-solid fa-puzzle-piece" style="color: #6366f1;"></i>
+                <h4>تمرین بشقاب شکسته</h4>
+            </div>
+        </div>
+        <button type="button" class="btn-red" onclick="closePracticeMenuModal()"><i class="fa-solid fa-arrow-right"></i> برگشت به برنامه</button>
+    </div>
+</div>
+
+<!-- مودال اجرای تمرین هر بخش -->
+<div id="genericPracticeModal" class="modal-overlay">
+    <div class="custom-modal-content">
+        <div id="pracActiveArea">
+            <div class="game-header">
+                <div>تعداد درست: <span id="pracCorrectCount">۰</span></div>
+                <div>سوال: <span id="pracStepNum">۱</span> از ۱۰</div>
+            </div>
+            <div id="pracQuestionBox" class="question-box" style="min-height: 95px; display:flex; flex-direction:column; align-items:center; justify-content:center;">--</div>
+            <div id="pracOptionsGrid" class="game-options"></div>
+            <div id="pracFeedbackBox" style="margin-top: 16px; font-weight: bold; text-align: center; min-height: 42px; font-size: 14px; line-height: 1.7;"></div>
+            <button type="button" class="btn-red" style="margin-top: 12px;" onclick="backToPracticeMenu()"><i class="fa-solid fa-arrow-right"></i> خروج و بازگشت به منوی تمرین</button>
+        </div>
+        <div id="pracResultArea" style="display:none; text-align:center;">
+            <h3 style="color: var(--success); margin-bottom: 12px; font-size: 21px;">پایان تمرین!</h3>
+            <p style="font-size: 17px; margin-bottom: 16px; font-weight: bold;">امتیاز شما: <span id="pracFinalScore" style="color: var(--primary); font-size: 21px;">۰</span> از ۱۰</p>
+            <button type="button" class="btn-green" onclick="backToPracticeMenu()">بازگشت به منوی تمرین</button>
+        </div>
+    </div>
+</div>
+
+<!-- پاپ‌آپ منوی مسابقات (۵ بخش درخواستی فصل ۳) -->
+<div id="compMenuModal" class="modal-overlay" onclick="if(event.target===this) closeCompMenuModal()">
+    <div class="custom-modal-content">
+        <h3 style="text-align: center; color: var(--primary); font-size: 23px; display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-gamepad"></i> بخش مسابقات نوبل بات
+        </h3>
+        <p style="text-align: center; font-weight: bold; margin-top: 10px; color: var(--text-muted); font-size: 14.5px;">با دوستان خود رقابت کنید و رکورد بزنید!</p>
+        <div class="modal-cards-grid">
+            <div class="modal-card" onclick="openCompModal('pyth')">
+                <i class="fa-solid fa-trophy" style="color: #eab308;"></i>
+                <h4>مسابقات فیثاغورس</h4>
+            </div>
+            <div class="modal-card" onclick="openCompModal('sym')">
+                <i class="fa-solid fa-trophy" style="color: #06b6d4;"></i>
+                <h4>مسابقات تقارن</h4>
+            </div>
+            <div class="modal-card" onclick="openCompModal('angles')">
+                <i class="fa-solid fa-trophy" style="color: #10b981;"></i>
+                <h4>مسابقات زوایا داخلی و خارجی</h4>
+            </div>
+            <div class="modal-card" onclick="openCompModal('parallel')">
+                <i class="fa-solid fa-trophy" style="color: #e11d48;"></i>
+                <h4>مسابقات توازی و تعامد</h4>
+            </div>
+            <div class="modal-card" onclick="openCompModal('brokenPlate')">
+                <i class="fa-solid fa-trophy" style="color: #6366f1;"></i>
+                <h4>مسابقات بشقاب شکسته</h4>
+            </div>
+        </div>
+        <button type="button" class="btn-red" onclick="closeCompMenuModal()"><i class="fa-solid fa-arrow-right"></i> برگشت به برنامه</button>
+    </div>
+</div>
+
+<!-- مودال یکپارچه مسابقات ۶۰ ثانیه‌ای و جدول رتبه‌بندی -->
+<div id="genericCompModal" class="modal-overlay">
+    <div class="custom-modal-content">
+        <!-- مرحله ۱: راهنما و جدول رتبه‌بندی -->
+        <div id="compPhase1">
+            <h3 id="compTitle" style="margin-bottom: 16px; text-align: center; color: var(--primary); font-size: 20px;"></h3>
+            <div id="compGuide" class="comp-guide"></div>
+            <div id="compMyRankBanner" class="my-rank-banner"></div>
+            <div class="leaderboard-table">
+                <div class="table-header"><span>رتبه</span><span>نام دانش‌آموز</span><span>رکورد</span></div>
+                <div id="compTop10List"></div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:16px;">
+                <button type="button" class="btn-green" style="flex:1; margin-top:0;" onclick="startCompGame()">شروع مسابقه</button>
+                <button type="button" class="btn-red" style="flex:1; margin-top:0;" onclick="backToCompMenu()">بازگشت</button>
+            </div>
+        </div>
+
+        <!-- مرحله ۲: اجرای مسابقه ۶۰ ثانیه‌ای -->
+        <div id="compPhase2" style="display:none; text-align: center;">
+            <div class="game-header">
+                <div>زمان: <span id="compTimerDisplay">1:00</span></div>
+                <div>امتیاز: <span id="compScoreDisplay">۰</span></div>
+            </div>
+            <div id="compQuestionBox" class="question-box" style="min-height: 95px; display:flex; flex-direction:column; align-items:center; justify-content:center;">--</div>
+            <div id="compOptionsGrid" class="game-options"></div>
+            <button type="button" class="btn-red" style="margin-top: 16px;" onclick="abortCompGame()"><i class="fa-solid fa-arrow-right"></i> انصراف و بازگشت</button>
+        </div>
+
+        <!-- مرحله ۳: پایان زمان و ثبت رکورد -->
+        <div id="compPhase3" style="display:none; text-align:center;">
+            <h3 style="margin-bottom:10px; color:#d97706; font-size: 21px;">پایان زمان!</h3>
+            <p style="margin-bottom: 16px; font-weight: bold; font-size: 16px;">امتیاز نهایی شما: <span id="compEndScoreText" style="color: var(--primary); font-size: 22px;">۰</span></p>
+            <input type="text" id="compPlayerName" class="modal-input" placeholder="نام و نام خانوادگی خود را وارد کنید" oninput="validateCompInputs()">
+            <input type="tel" id="compPlayerPhone" class="modal-input" placeholder="شماره موبایل (مثلاً 09123456789)" maxlength="11" oninput="validateCompInputs()" onkeypress="if(event.key === 'Enter') submitCompRecord()">
+            <p class="phone-hint">شماره موبایل شما در جدول نمایش داده نمی‌شود و فقط برای به‌روزرسانی رکورد قبلی شما استفاده می‌شود.</p>
+            <button type="button" id="compSubmitBtn" class="btn-green" onclick="submitCompRecord()" disabled>ثبت رکورد در جدول</button>
+            <button type="button" class="btn-red" style="margin-top:10px;" onclick="backToCompMenu()">انصراف</button>
+        </div>
+
+        <!-- مرحله ۴: نمایش رتبه نهایی و کل جدول -->
+        <div id="compPhase4" style="display:none; text-align:center;">
+            <h3 id="compFinalRankHeading" style="color: var(--success); margin-bottom: 10px; font-size: 20px;"></h3>
+            <p id="compUserSummaryBadge" style="font-size: 1em; margin-bottom: 16px; font-weight: bold; background:rgba(79,70,229,0.1); padding:10px; border-radius:12px; color:var(--primary);"></p>
+            <div class="leaderboard-table">
+                <div class="table-header"><span>رتبه</span><span>نام دانش‌آموز</span><span>رکورد</span></div>
+                <div id="compFullLeaderboardList"></div>
+            </div>
+            <button type="button" class="btn-red" style="margin-top:0;" onclick="backToCompMenu()">بستن و بازگشت</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const FA6_PATHS = {
+        'fa-robot': { vb: '0 0 640 512', d: 'M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z' },
+        'fa-gamepad': { vb: '0 0 640 512', d: 'M192 64C86 64 0 150 0 256S86 448 192 448H448c106 0 192-86 192-192s-86-192-192-192H192zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24v32h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H216v32c0 13.3-10.7 24-24 24s-24-10.7-24-24V280H136c-13.3 0-24-10.7-24-24s10.7-24 24-24h32V200z' },
+        'fa-dumbbell': { vb: '0 0 640 512', d: 'M96 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32V224v64V448c0 17.7-14.3 32-32 32H128c-17.7 0-32-14.3-32-32V384H64c-17.7 0-32-14.3-32-32V288c-17.7 0-32-14.3-32-32s14.3-32 32-32V160c0-17.7 14.3-32 32-32H96V64zm448 0v64h32c17.7 0 32 14.3 32 32v64c17.7 0 32 14.3 32 32s-14.3 32-32 32v64c0 17.7-14.3 32-32 32H544v64c0 17.7-14.3 32-32 32H480c-17.7 0-32-14.3-32-32V288 224 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32zM416 224v64H224V224H416z' },
+        'fa-shapes': { vb: '0 0 512 512', d: 'M315.4 15.5C309.7 5.9 299.2 0 288 0s-21.7 5.9-27.4 15.5l-96 160c-5.9 9.9-6.1 22.2-.4 32.2s16.3 16.2 27.8 16.2H384c11.5 0 22.2-6.2 27.8-16.2s5.5-22.3-.4-32.2l-96-160zM288 312V456c0 22.1 17.9 40 40 40H472c22.1 0 40-17.9 40-40V312c0-22.1-17.9-40-40-40H328c-22.1 0-40 17.9-40 40zM128 512a128 128 0 1 0 0-256 128 128 0 1 0 0 256z' },
+        'fa-draw-polygon': { vb: '0 0 448 512', d: 'M96 151.4V360.6c9.7 5.6 17.8 13.7 23.4 23.4H328.6c0-.1 .1-.2 .1-.3l-4.5-7.9-32-56 0 0c-1.4 .1-2.8 .1-4.2 .1c-35.3 0-64-28.7-64-64s28.7-64 64-64c1.4 0 2.8 0 4.2 .1l32-56 4.5-7.9-.1-.3H119.4c-5.6 9.7-13.7 17.8-23.4 23.4zM384.3 352c35.2 .2 63.7 28.7 63.7 64c0 35.3-28.7 64-64 64c-23.7 0-44.4-12.9-55.4-32H119.4c-11.1 19.1-31.7 32-55.4 32c-35.3 0-64-28.7-64-64c0-23.7 12.9-44.4 32-55.4V151.4C12.9 140.4 0 119.7 0 96C0 60.7 28.7 32 64 32c23.7 0 44.4 12.9 55.4 32H328.6c11.1-19.1 31.7-32 55.4-32c35.3 0 64 28.7 64 64c0 35.3-28.5 63.8-63.7 64l-4.5 7.9-32 56-2.3 4c4.2 8.5 6.5 18 6.5 28.1s-2.3 19.6-6.5 28.1l2.3 4 32 56 4.5 7.9z' },
+        'fa-border-all': { vb: '0 0 448 512', d: 'M384 96V224H256V96H384zm0 192V416H256V288H384zM192 224H64V96H192V224zM64 288H192V416H64V288zM64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64z' },
+        'fa-puzzle-piece': { vb: '0 0 512 512', d: 'M192 104.8c0-9.2-5.8-17.3-13.2-22.8C167.2 73.3 160 61.3 160 48c0-26.5 28.7-48 64-48s64 21.5 64 48c0 13.3-7.2 25.3-18.8 34c-7.4 5.5-13.2 13.6-13.2 22.8v0c0 12.8 10.4 23.2 23.2 23.2H336c26.5 0 48 21.5 48 48v56.8c0 12.8 10.4 23.2 23.2 23.2v0c9.2 0 17.3-5.8 22.8-13.2c8.7-11.6 20.7-18.8 34-18.8c26.5 0 48 28.7 48 64s-21.5 64-48 64c-13.3 0-25.3-7.2-34-18.8c-5.5-7.4-13.6-13.2-22.8-13.2v0c-12.8 0-23.2 10.4-23.2 23.2V464c0 26.5-21.5 48-48 48H279.2c-12.8 0-23.2-10.4-23.2-23.2v0c0-9.2 5.8-17.3 13.2-22.8c11.6-8.7 18.8-20.7 18.8-34c0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34c7.4 5.5 13.2 13.6 13.2 22.8v0c0 12.8-10.4 23.2-23.2 23.2H48c-26.5 0-48-21.5-48-48V343.2C0 330.4 10.4 320 23.2 320v0c9.2 0 17.3 5.8 22.8 13.2C54.7 344.8 66.7 352 80 352c26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8C40.5 250.2 32.4 256 23.2 256v0C10.4 256 0 245.6 0 232.8V176c0-26.5 21.5-48 48-48H168.8c12.8 0 23.2-10.4 23.2-23.2v0z' },
+        'fa-compass-drafting': { vb: '0 0 512 512', d: 'M352 96c0-38.4-22.6-71.5-55.2-86.8L303.2 0H208.8l6.4 9.2C182.6 24.5 160 57.6 160 96c0 39.2 23.5 72.9 57.2 87.8L109.7 424.9c-5.4 12.1 0 26.3 12.1 31.7s26.3 0 31.7-12.1L198.1 344h115.8l44.6 100.5c5.4 12.1 19.6 17.5 31.7 12.1s17.5-19.6 12.1-31.7L294.8 183.8C328.5 168.9 352 135.2 352 96zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64zM219.5 296L256 213.9 292.5 296H219.5z' },
+        'fa-hashtag': { vb: '0 0 448 512', d: 'M181.3 32.4c17.4 2.9 29.2 19.4 26.3 36.8L197.8 128h95.1l11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3s29.2 19.4 26.3 36.8L357.8 128H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H347.1L325.8 320H384c17.7 0 32 14.3 32 32s-14.3 32-32 32H315.1l-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8l9.8-58.7H155.1l-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8L90.2 384H32c-17.7 0-32-14.3-32-32s14.3-32 32-32h68.9l21.3-128H64c-17.7 0-32-14.3-32-32s14.3-32 32-32h68.9l11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3zM187.1 192L165.8 320h95.1l21.3-128H187.1z' },
+        'fa-ruler': { vb: '0 0 512 512', d: 'M177.9 494.1c-18.7 18.7-49.1 18.7-67.9 0L17.9 401.9c-18.7-18.7-18.7-49.1 0-67.9l50.7-50.7 48 48c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6l-48-48 41.4-41.4 48 48c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6l-48-48 41.4-41.4 48 48c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6l-48-48 41.4-41.4 48 48c6.2 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6l-48-48 50.7-50.7c18.7-18.7 49.1-18.7 67.9 0l92.1 92.1c18.7 18.7 18.7 49.1 0 67.9L177.9 494.1z' },
+        'fa-ruler-combined': { vb: '0 0 512 512', d: 'M160 288h-56c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h56v-64h-56c-4.4 0-8-3.6-8-8v-16c0-4.4 3.6-8 8-8h56V96h-56c-4.4 0-8-3.6-8-8V72c0-4.4 3.6-8 8-8h56V32c0-17.7-14.3-32-32-32H32C14.3 0 0 14.3 0 32v448c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32V288zm320 64h-32v56c0 4.4-3.6 8-8 8h-16c-4.4 0-8-3.6-8-8v-56h-64v56c0 4.4-3.6 8-8 8h-16c-4.4 0-8-3.6-8-8v-56h-64v56c0 4.4-3.6 8-8 8h-16c-4.4 0-8-3.6-8-8v-56h-64v128c0 17.7 14.3 32 32 32h256c17.7 0 32-14.3 32-32v-96c0-17.7-14.3-32-32-32z' },
+        'fa-calculator': { vb: '0 0 384 512', d: 'M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM96 64H288c17.7 0 32 14.3 32 32v32c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V96c0-17.7 14.3-32 32-32zm32 160a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM96 352a32 32 0 1 1 0-64 32 32 0 1 1 0 64zM64 416c0-17.7 14.3-32 32-32h96c17.7 0 32 14.3 32 32s-14.3 32-32 32H96c-17.7 0-32-14.3-32-32zM192 256a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zm64-64a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm32 64a32 32 0 1 1 -64 0 32 32 0 1 1 64 0zM288 448a32 32 0 1 1 0-64 32 32 0 1 1 0 64z' },
+        'fa-check-double': { vb: '0 0 448 512', d: 'M342.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 178.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l80 80c12.5 12.5 32.8 12.5 45.3 0l160-160zm96 128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 402.7 54.6 297.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l256-256z' },
+        'fa-rotate-right': { vb: '0 0 512 512', d: 'M463.5 224H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1c-87.5 87.5-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5z' },
+        'fa-arrow-right': { vb: '0 0 448 512', d: 'M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z' },
+        'fa-trophy': { vb: '0 0 576 512', d: 'M400 0H176c-26.5 0-48.1 21.8-47.1 48.2c.2 5.3 .4 10.6 .7 15.8H24C10.7 64 0 74.7 0 88c0 92.6 33.5 157 78.5 200.7c44.3 43.1 98.3 64.8 138.1 75.8c23.4 6.5 39.4 26 39.4 45.6c0 20.9-17 37.9-37.9 37.9H192c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H357.9C337 448 320 431 320 410.1c0-19.6 15.9-39.2 39.4-45.6c39.9-11 93.9-32.7 138.2-75.8C542.5 245 576 180.6 576 88c0-13.3-10.7-24-24-24H446.4c.3-5.2 .5-10.4 .7-15.8C448.1 21.8 426.5 0 400 0zM48.9 112h84.4c9.1 90.1 29.2 150.3 51.9 190.6c-24.9-11-50.8-26.5-73.2-48.3c-32-31.1-58-76-63-142.3zM464.1 254.3c-22.4 21.8-48.3 37.3-73.2 48.3c22.7-40.3 42.8-100.5 51.9-190.6h84.4c-5.1 66.3-31.1 111.2-63 142.3z' },
+        'fa-triangle-exclamation': { vb: '0 0 512 512', d: 'M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z' }
+    };
+
+    function renderAllFAIcons(root = document) {
+        const nodes = root.querySelectorAll ? root.querySelectorAll('i[class*="fa-"]') : [];
+        nodes.forEach(el => {
+            const matchedClass = Array.from(el.classList).find(cls => FA6_PATHS[cls]);
+            if (!matchedClass) return;
+            if (el.dataset.renderedIcon === matchedClass && el.querySelector('svg.fa-inline-svg')) return;
+            const iconDef = FA6_PATHS[matchedClass];
+            el.dataset.renderedIcon = matchedClass;
+            el.innerHTML = `<svg class="fa-inline-svg" viewBox="${iconDef.vb}" aria-hidden="true"><path d="${iconDef.d}"/></svg>`;
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        renderAllFAIcons(document);
+    });
+
+    let activeTab = 'pyth';
+    let calcMode = 'hyp';
+    let symMode = 'reg';
+    let symRotationDeg = 0;
+    let angleSubMode = 'ext';
+    let transversalAngleDeg = 60;
+    let isDraggingTransversal = false;
+
+    function openInfoModal(type) {
+        const iconEl = document.getElementById('infoModalIcon');
+        const titleEl = document.getElementById('infoModalTitle');
+        const descEl = document.getElementById('infoModalDesc');
+        if (type === 'comp') {
+            iconEl.innerHTML = '<i class="fa-solid fa-gamepad"></i>';
+            titleEl.innerText = 'بخش مسابقات';
+            descEl.innerText = 'این بخش به زودی فعال می‌شود.';
+        } else {
+            iconEl.innerHTML = '<i class="fa-solid fa-dumbbell"></i>';
+            titleEl.innerText = 'بخش تمرین';
+            descEl.innerText = 'این بخش به زودی فعال می‌شود.';
+        }
+        renderAllFAIcons(document.getElementById('infoModalOverlay'));
+        document.getElementById('infoModalOverlay').style.display = 'flex';
+    }
+
+    function closeInfoModal() {
+        document.getElementById('infoModalOverlay').style.display = 'none';
+    }
+
+    // ================= منطق منو و اجرای بخش تمرین (۱۰ سوالی پلکانی) =================
+    const PRAC_SUCCESS_MESSAGES = [
+        'آفرین!',
+        'صد باریکلا ! ادامه بده',
+        'هزار آفرین به تو',
+        'میدونستم درست میزنی!',
+        'مرحبا !',
+        'عالی',
+        'امکان نداشت اشتباه بزنی!',
+        'میدونستم میتونی !',
+        'جوابت درست بود !',
+        'آفرین برای تو کمه'
+    ];
+
+    let activePracKey = 'pyth';
+    let pracQIndex = 0;
+    let pracCorrectTotal = 0;
+    let currentPracAns = '';
+    let pracSuccessPool = [];
+
+    function openPracticeMenuModal() {
+        closeInfoModal();
+        const menuEl = document.getElementById('practiceMenuModal');
+        renderAllFAIcons(menuEl);
+        menuEl.style.display = 'flex';
+    }
+
+    function closePracticeMenuModal() {
+        document.getElementById('practiceMenuModal').style.display = 'none';
+        closeInfoModal();
+    }
+
+    function backToPracticeMenu() {
+        document.getElementById('genericPracticeModal').style.display = 'none';
+        openPracticeMenuModal();
+    }
+
+    function openPracticeTopic(topicKey) {
+        activePracKey = topicKey;
+        pracQIndex = 0;
+        pracCorrectTotal = 0;
+        pracSuccessPool = shuffleArray(PRAC_SUCCESS_MESSAGES);
+        document.getElementById('practiceMenuModal').style.display = 'none';
+        const modal = document.getElementById('genericPracticeModal');
+        document.getElementById('pracActiveArea').style.display = 'block';
+        document.getElementById('pracResultArea').style.display = 'none';
+        document.getElementById('pracCorrectCount').innerText = '۰';
+        renderAllFAIcons(modal);
+        modal.style.display = 'flex';
+        loadNextPracticeQuestion();
+    }
+
+    function loadNextPracticeQuestion() {
+        document.getElementById('pracStepNum').innerText = toFa(pracQIndex + 1);
+        document.getElementById('pracFeedbackBox').innerText = '';
+        const qObj = generateRandomCompQuestion(activePracKey);
+        currentPracAns = qObj.ans;
+        const qBox = document.getElementById('pracQuestionBox');
+        if (qObj.html) {
+            qBox.innerHTML = qObj.html;
+        } else {
+            qBox.innerText = qObj.q;
+        }
+
+        const grid = document.getElementById('pracOptionsGrid');
+        grid.innerHTML = qObj.opts.map(opt =>
+            `<button type="button" class="game-btn" onclick="handlePracticeAnswer(this)">${opt}</button>`
+        ).join('');
+    }
+
+    function handlePracticeAnswer(btnEl) {
+        const chosen = btnEl.innerText.trim();
+        const isCorrect = (chosen === currentPracAns);
+        const allBtns = document.getElementById('pracOptionsGrid').querySelectorAll('.game-btn');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+        const fb = document.getElementById('pracFeedbackBox');
+
+        if (isCorrect) {
+            btnEl.classList.add('correct-ans');
+            pracCorrectTotal++;
+            document.getElementById('pracCorrectCount').innerText = toFa(pracCorrectTotal);
+            fb.style.color = 'var(--success)';
+            if (pracSuccessPool.length === 0) {
+                pracSuccessPool = shuffleArray(PRAC_SUCCESS_MESSAGES);
+            }
+            fb.innerText = pracSuccessPool.pop();
+        } else {
+            btnEl.classList.add('wrong-ans');
+            allBtns.forEach(b => {
+                if (b.innerText.trim() === currentPracAns) b.classList.add('correct-ans');
+            });
+            fb.style.color = 'var(--danger)';
+            fb.innerText = `پاسخ درست «${currentPracAns}» است. ادامه بده!`;
+        }
+
+        setTimeout(() => {
+            pracQIndex++;
+            if (pracQIndex < 10) {
+                loadNextPracticeQuestion();
+            } else {
+                document.getElementById('pracActiveArea').style.display = 'none';
+                document.getElementById('pracResultArea').style.display = 'block';
+                document.getElementById('pracFinalScore').innerText = toFa(pracCorrectTotal);
+            }
+        }, 1200);
+    }
+
+    function toFa(num) {
+        const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return num.toString().replace(/\d/g, d => faDigits[d]);
+    }
+
+    function normalizePhone(phone) {
+        let digits = cleanNumber(phone).replace(/\D/g, '');
+        if (digits.length === 10 && digits.startsWith('9')) digits = '0' + digits;
+        return digits;
+    }
+
+    function shuffleArray(arr) {
+        return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function getCompGeneralPolygonName(n) {
+        const map = {
+            3: 'مثلث',
+            4: 'چهارضلعی',
+            5: 'پنج‌ضلعی',
+            6: 'شش‌ضلعی',
+            7: 'هفت‌ضلعی',
+            8: 'هشت‌ضلعی',
+            9: 'نه‌ضلعی',
+            10: 'ده‌ضلعی',
+            11: 'یازده‌ضلعی',
+            12: 'دوازده‌ضلعی'
+        };
+        return map[n] || `${toFa(n)}-ضلعی`;
+    }
+
+    // ================= منطق مسابقات ۶۰ ثانیه‌ای و جدول رتبه‌بندی =================
+    const COMP_CONFIG = {
+        pyth: {
+            storageKey: 'nobelBot_ch3_pythScores',
+            title: 'مسابقات فیثاغورس',
+            guide: '<strong>راهنما:</strong><br>۱: با استفاده از رابطه فیثاغورس (a² + b² = c²) اندازه ضلع مجهول مثلث قائم‌الزاویه را پیدا کن.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
+        },
+        sym: {
+            storageKey: 'nobelBot_ch3_symScores',
+            title: 'مسابقات تقارن',
+            guide: '<strong>راهنما:</strong><br>۱: به سوال درباره خط تقارن یا مرکز تقارن شکل‌ها سریع پاسخ بده.<br>۲: هر پاسخ درست ۱ امتیاز مثبت دارد.'
+        },
+        angles: {
+            storageKey: 'nobelBot_ch3_angleScores',
+            title: 'مسابقات زوایا داخلی و خارجی',
+            guide: '<strong>راهنما:</strong><br>۱: مجموع زوایای داخلی یا اندازه هر زاویه داخلی/خارجی را حساب کن.<br>۲: با هر پاسخ درست ۱ امتیاز می‌گیری.'
+        },
+        parallel: {
+            storageKey: 'nobelBot_ch3_parallelScores',
+            title: 'مسابقات توازی و تعامد',
+            guide: '<strong>راهنما:</strong><br>۱: زاویه‌های متقابل به رأس، متبادله، هم‌جهت و مکمل در دو خط موازی و خط مورب را تشخیص بده.<br>۲: در ۶۰ ثانیه بیشترین امتیاز را کسب کن!'
+        },
+        brokenPlate: {
+            storageKey: 'nobelBot_ch3_brokenPlateScores',
+            title: 'مسابقات بشقاب شکسته',
+            guide: '<strong>راهنما:</strong><br>۱: اندازه یکی از زاویه‌های داخلی بشقاب شکسته به تو داده می‌شود.<br>۲: با فرمول 180n - 360 = αn تعداد اضلاع ظرف را پیدا کن و گزینه درست را بزن!'
+        }
+    };
+
+    let activeCompKey = 'pyth';
+    let compScore = 0;
+    let compTimerInterval = null;
+    let currentCompCorrectText = '';
+
+    function openCompMenuModal() {
+        const menuEl = document.getElementById('compMenuModal');
+        renderAllFAIcons(menuEl);
+        menuEl.style.display = 'flex';
+    }
+
+    function closeCompMenuModal() {
+        document.getElementById('compMenuModal').style.display = 'none';
+    }
+
+    function backToCompMenu() {
+        clearInterval(compTimerInterval);
+        document.getElementById('genericCompModal').style.display = 'none';
+        openCompMenuModal();
+    }
+
+    function openCompModal(compKey) {
+        activeCompKey = compKey;
+        const cfg = COMP_CONFIG[compKey];
+
+        closeCompMenuModal();
+        document.getElementById('genericCompModal').style.display = 'flex';
+        document.getElementById('compPhase1').style.display = 'block';
+        ['compPhase2', 'compPhase3', 'compPhase4'].forEach(id => document.getElementById(id).style.display = 'none');
+
+        document.getElementById('compTitle').innerHTML = `<i class="fa-solid fa-trophy" style="color:#f59e0b;"></i> ${cfg.title}`;
+        document.getElementById('compGuide').innerHTML = cfg.guide;
+        renderAllFAIcons(document.getElementById('genericCompModal'));
+
+        renderLeaderboard(cfg.storageKey, 'compTop10List', 'compMyRankBanner', 10);
+    }
+
+    function getLeaderboardData(storageKey) {
+        try {
+            const raw = JSON.parse(localStorage.getItem(storageKey) || '[]');
+            return Array.isArray(raw) ? raw.sort((a, b) => b.score - a.score) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function renderLeaderboard(storageKey, listElId, bannerElId, limit = 10) {
+        const data = getLeaderboardData(storageKey);
+        const myPhone = localStorage.getItem('nobelBot_myPhone');
+        const bannerEl = document.getElementById(bannerElId);
+
+        if (bannerEl) {
+            if (myPhone) {
+                const idx = data.findIndex(item => normalizePhone(item.phone) === myPhone);
+                if (idx !== -1) {
+                    bannerEl.style.display = 'flex';
+                    bannerEl.innerHTML = `<span>رتبه شما: ${toFa(idx + 1)}</span><span>نام: ${data[idx].name}</span><span>رکورد: ${toFa(data[idx].score)}</span>`;
+                } else {
+                    bannerEl.style.display = 'none';
+                }
+            } else {
+                bannerEl.style.display = 'none';
+            }
+        }
+
+        const listEl = document.getElementById(listElId);
+        if (data.length === 0) {
+            listEl.innerHTML = '<div style="padding:15px; text-align:center; color:var(--text-muted);">هنوز رکوردی ثبت نشده است. اولین نفر باشید!</div>';
+            return;
+        }
+
+        let html = '';
+        const count = limit ? Math.min(data.length, limit) : data.length;
+        for (let i = 0; i < count; i++) {
+            const isMe = myPhone && normalizePhone(data[i].phone) === myPhone;
+            const style = isMe ? 'style="background:rgba(16,185,129,0.18); font-weight:bold;"' : '';
+            html += `<div class="table-row" ${style}><span>${toFa(i + 1)}</span><span>${data[i].name}</span><span>${toFa(data[i].score)}</span></div>`;
+        }
+        listEl.innerHTML = html;
+    }
+
+    function generateRandomCompQuestion(compKey) {
+        if (compKey === 'pyth') {
+            const triples = [
+                [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17],
+                [9, 12, 15], [7, 24, 25], [12, 16, 20], [10, 24, 26]
+            ];
+            const [a, b, c] = triples[Math.floor(Math.random() * triples.length)];
+            const askHyp = Math.random() > 0.45;
+            if (askHyp) {
+                const opts = shuffleArray([`${toFa(c)}`, `${toFa(a + b)}`, `${toFa(c + 2)}`, `${toFa(Math.max(1, c - 2))}`]);
+                return { q: `در یک مثلث قائم‌الزاویه، دو ضلع قائم ${toFa(a)} و ${toFa(b)} هستند. اندازه وتر کدام است؟`, opts, ans: `${toFa(c)}` };
+            } else {
+                const opts = shuffleArray([`${toFa(b)}`, `${toFa(c - a)}`, `${toFa(b + 2)}`, `${toFa(Math.max(1, b - 2))}`]);
+                return { q: `در یک مثلث قائم‌الزاویه، وتر ${toFa(c)} و یک ضلع قائم ${toFa(a)} است. ضلع قائم دیگر کدام است؟`, opts, ans: `${toFa(b)}` };
+            }
+        }
+
+        if (compKey === 'sym') {
+            const shapesPool = [
+                {
+                    name: 'مربع',
+                    ans: '۴ خط تقارن',
+                    opts: ['۴ خط تقارن', '۲ خط تقارن', '۱ خط تقارن', '۸ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <rect x="45" y="15" width="90" height="90" fill="rgba(79,70,229,0.14)" stroke="#4f46e5" stroke-width="3" rx="3"/>
+                            <polyline points="45,27 57,27 57,15" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+                            <line x1="86" y1="15" x2="94" y2="15" stroke="#059669" stroke-width="2.5"/>
+                            <line x1="86" y1="105" x2="94" y2="105" stroke="#059669" stroke-width="2.5"/>
+                            <line x1="45" y1="56" x2="45" y2="64" stroke="#059669" stroke-width="2.5"/>
+                            <line x1="135" y1="56" x2="135" y2="64" stroke="#059669" stroke-width="2.5"/>
+                          </svg>`
+                },
+                {
+                    name: 'مستطیل',
+                    ans: '۲ خط تقارن',
+                    opts: ['۲ خط تقارن', '۴ خط تقارن', '۱ خط تقارن', '۰ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <rect x="25" y="25" width="130" height="70" fill="rgba(6,182,212,0.14)" stroke="#0891b2" stroke-width="3" rx="3"/>
+                            <polyline points="25,37 37,37 37,25" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+                          </svg>`
+                },
+                {
+                    name: 'لوزی',
+                    ans: '۲ خط تقارن',
+                    opts: ['۲ خط تقارن', '۴ خط تقارن', '۱ خط تقارن', '۰ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="90,12 150,60 90,108 30,60" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="3"/>
+                          </svg>`
+                },
+                {
+                    name: 'متوازی‌الاضلاع',
+                    ans: '۰ خط تقارن',
+                    opts: ['۰ خط تقارن', '۲ خط تقارن', '۱ خط تقارن', '۴ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="45,25 155,25 135,95 25,95" fill="rgba(245,158,11,0.16)" stroke="#d97706" stroke-width="3"/>
+                          </svg>`
+                },
+                {
+                    name: 'ذوزنقه متساوی‌الساقین',
+                    ans: '۱ خط تقارن',
+                    opts: ['۱ خط تقارن', '۲ خط تقارن', '۰ خط تقارن', '۳ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="55,24 125,24 155,96 25,96" fill="rgba(225,29,72,0.13)" stroke="#e11d48" stroke-width="3"/>
+                            <line x1="36" y1="58" x2="45" y2="62" stroke="#0f172a" stroke-width="2.2"/>
+                            <line x1="144" y1="58" x2="135" y2="62" stroke="#0f172a" stroke-width="2.2"/>
+                          </svg>`
+                },
+                {
+                    name: 'مثلث متساوی‌الاضلاع',
+                    ans: '۳ خط تقارن',
+                    opts: ['۳ خط تقارن', '۱ خط تقارن', '۲ خط تقارن', '۶ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="90,14 142,104 38,104" fill="rgba(79,70,229,0.14)" stroke="#4f46e5" stroke-width="3"/>
+                            <line x1="60" y1="57" x2="68" y2="61" stroke="#e11d48" stroke-width="2.2"/>
+                            <line x1="120" y1="57" x2="112" y2="61" stroke="#e11d48" stroke-width="2.2"/>
+                            <line x1="90" y1="99" x2="90" y2="109" stroke="#e11d48" stroke-width="2.2"/>
+                          </svg>`
+                },
+                {
+                    name: 'مثلث متساوی‌الساقین',
+                    ans: '۱ خط تقارن',
+                    opts: ['۱ خط تقارن', '۳ خط تقارن', '۲ خط تقارن', '۰ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="90,12 128,106 52,106" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="3"/>
+                            <line x1="67" y1="57" x2="75" y2="61" stroke="#e11d48" stroke-width="2.2"/>
+                            <line x1="113" y1="57" x2="105" y2="61" stroke="#e11d48" stroke-width="2.2"/>
+                          </svg>`
+                },
+                {
+                    name: 'پنج‌ضلعی منتظم',
+                    ans: '۵ خط تقارن',
+                    opts: ['۵ خط تقارن', '۱۰ خط تقارن', '۱ خط تقارن', '۰ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="90,12 138,47 120,104 60,104 42,47" fill="rgba(168,85,247,0.14)" stroke="#7c3aed" stroke-width="3"/>
+                          </svg>`
+                },
+                {
+                    name: 'شش‌ضلعی منتظم',
+                    ans: '۶ خط تقارن',
+                    opts: ['۶ خط تقارن', '۳ خط تقارن', '۱۲ خط تقارن', '۴ خط تقارن'],
+                    svg: `<svg viewBox="0 0 180 120" width="165" height="110" style="margin:6px auto 0; display:block;">
+                            <polygon points="90,12 134,37 134,85 90,110 46,85 46,37" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="3"/>
+                          </svg>`
+                }
+            ];
+            const item = shapesPool[Math.floor(Math.random() * shapesPool.length)];
+            return {
+                q: `شکل زیر (${item.name}) چند خط تقارن دارد؟`,
+                html: `<div style="font-size:15px;">شکل زیر (<span style="color:var(--primary);">${item.name}</span>) چند خط تقارن دارد؟</div>${item.svg}`,
+                opts: shuffleArray(item.opts),
+                ans: item.ans
+            };
+        }
+
+        if (compKey === 'angles') {
+            // سطح متعادل و روان برای دانش‌آموزان هشتم
+            const pool = [
+                { q: 'مجموع زاویه‌های داخلی مثلث چند درجه است؟', ans: '۱۸۰°', opts: ['۱۸۰°', '۳۶۰°', '۹۰°', '۵۴۰°'] },
+                { q: 'مجموع زاویه‌های داخلی چهارضلعی چند درجه است؟', ans: '۳۶۰°', opts: ['۳۶۰°', '۱۸۰°', '۵۴۰°', '۷۲۰°'] },
+                { q: 'مجموع زاویه‌های داخلی پنج‌ضلعی چند درجه است؟', ans: '۵۴۰°', opts: ['۵۴۰°', '۳۶۰°', '۷۲۰°', '۱۸۰°'] },
+                { q: 'مجموع زاویه‌های داخلی شش‌ضلعی چند درجه است؟', ans: '۷۲۰°', opts: ['۷۲۰°', '۵۴۰°', '۹۰۰°', '۳۶۰°'] },
+                { q: 'مجموع زاویه‌های خارجی هر چندضلعی چند درجه است؟', ans: '۳۶۰°', opts: ['۳۶۰°', '۱۸۰°', '۵۴۰°', '۹۰°'] },
+                { q: 'اندازه هر زاویه داخلی مثلث متساوی‌الاضلاع چند درجه است؟', ans: '۶۰°', opts: ['۶۰°', '۹۰°', '۱۲۰°', '۴۵°'] },
+                { q: 'اندازه هر زاویه داخلی مربع چند درجه است؟', ans: '۹۰°', opts: ['۹۰°', '۶۰°', '۱۲۰°', '۱۸۰°'] },
+                { q: 'اندازه هر زاویه داخلی پنج‌ضلعی منتظم چند درجه است؟', ans: '۱۰۸°', opts: ['۱۰۸°', '۱۲۰°', '۷۲°', '۹۰°'] },
+                { q: 'اندازه هر زاویه داخلی شش‌ضلعی منتظم چند درجه است؟', ans: '۱۲۰°', opts: ['۱۲۰°', '۱۰۸°', '۶۰°', '۱۳۵°'] },
+                { q: 'اندازه هر زاویه خارجی مربع چند درجه است؟', ans: '۹۰°', opts: ['۹۰°', '۴۵°', '۶۰°', '۱۸۰°'] },
+                { q: 'اندازه هر زاویه خارجی شش‌ضلعی منتظم چند درجه است؟', ans: '۶۰°', opts: ['۶۰°', '۱۲۰°', '۴۵°', '۳۰°'] },
+                { q: 'اندازه هر زاویه خارجی پنج‌ضلعی منتظم چند درجه است؟', ans: '۷۲°', opts: ['۷۲°', '۱۰۸°', '۶۰°', '۹۰°'] },
+                { q: 'اگر یک زاویه داخلی چندضلعی ۱۳۰° باشد، زاویه خارجی مجاورش چند درجه است؟', ans: '۵۰°', opts: ['۵۰°', '۱۳۰°', '۴۰°', '۶۰°'] },
+                { q: 'اگر یک زاویه داخلی چندضلعی ۱۱۵° باشد، زاویه خارجی مجاورش چند درجه است؟', ans: '۶۵°', opts: ['۶۵°', '۷۵°', '۱۱۵°', '۵۵°'] }
+            ];
+            const item = pool[Math.floor(Math.random() * pool.length)];
+            return { q: item.q, opts: shuffleArray(item.opts), ans: item.ans };
+        }
+
+        if (compKey === 'parallel') {
+            const givenVal = [40, 45, 50, 55, 60, 65, 70, 75, 110, 115, 120, 125, 130, 135, 140][Math.floor(Math.random() * 15)];
+            const suppVal = 180 - givenVal;
+            // انتخاب تصادفی نوع رابطه: هم‌جهت/متبادله (مساوی) یا مجاور/مکمل (۱۸۰ منهای زاویه)
+            const relationType = Math.floor(Math.random() * 3); // 0: متبادله/هم‌جهت (مساوی), 1: مکمل روی خط اول, 2: مکمل روی خط دوم
+            const ansVal = (relationType === 0) ? givenVal : suppVal;
+
+            // همیشه دو خط موازی افقی با فاصله مناسب و اعداد بزرگ و خوانا
+            const qPos = relationType === 0
+                ? { x: 185, y: 136 } // هم‌جهت (پایین-راست) مساوی با بالا-راست
+                : (relationType === 1 ? { x: 96, y: 42 } : { x: 112, y: 136 }); // مکمل با فاصله واضح
+
+            const svgDiagram = `
+            <svg viewBox="0 0 280 165" width="265" height="156" style="margin:8px auto 0; display:block;">
+                <!-- خط موازی اول (بالا) -->
+                <line x1="18" y1="54" x2="262" y2="54" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round"/>
+                <polyline points="236,49 245,54 236,59" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+
+                <!-- خط موازی دوم (پایین) -->
+                <line x1="18" y1="112" x2="262" y2="112" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round"/>
+                <polyline points="236,107 245,112 236,117" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+
+                <!-- خط مورب قطع‌کننده -->
+                <line x1="102" y1="14" x2="178" y2="152" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- زاویه معلوم (بالا-راست) با فاصله مناسب و فونت بزرگ -->
+                <text x="158" y="42" fill="#059669" font-size="18" font-weight="bold" style="paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;">${toFa(givenVal)}°</text>
+
+                <!-- زاویه مجهول (؟) با فاصله مناسب و فونت بزرگ -->
+                <text x="${qPos.x}" y="${qPos.y}" fill="#e11d48" font-size="21" font-weight="bold" style="paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;">؟</text>
+            </svg>`;
+
+            const altWrong1 = Math.min(175, ansVal + 15);
+            const altWrong2 = Math.max(15, ansVal - 15);
+            const opts = shuffleArray([
+                `${toFa(ansVal)}°`,
+                `${toFa(ansVal === givenVal ? suppVal : givenVal)}°`,
+                `${toFa(altWrong1 === givenVal || altWrong1 === suppVal ? 90 : altWrong1)}°`,
+                `${toFa(altWrong2 === givenVal || altWrong2 === suppVal ? 100 : altWrong2)}°`
+            ]);
+
+            return {
+                q: 'در شکل زیر دو خط آبی موازی‌اند. اندازه زاویه مجهول (؟) چند درجه است؟',
+                html: `<div style="font-size:14.5px;">در شکل زیر دو خط آبی موازی‌اند. اندازه زاویه مجهول (<span style="color:#e11d48;">؟</span>) کدام است؟</div>${svgDiagram}`,
+                opts,
+                ans: `${toFa(ansVal)}°`
+            };
+        }
+
+        // مسابقه بشقاب شکسته: انتخاب زاویه داخلی معتبر بین 60 تا 180 درجه
+        const validNs = [3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36];
+        const n = validNs[Math.floor(Math.random() * validNs.length)];
+        const angle = ((n - 2) * 180) / n;
+
+        // ۱ گزینه خود جواب درست
+        const correctStr = `${toFa(n)} ضلع`;
+
+        // ۲ گزینه نزدیک به جواب (با اختلاف ۱ یا ۲ ضلع)
+        const nearCandidates = [n - 2, n - 1, n + 1, n + 2].filter(val => val >= 3 && val !== n);
+        const shuffledNear = shuffleArray(nearCandidates);
+        const near1 = shuffledNear[0];
+        const near2 = shuffledNear[1] || (n + 3);
+
+        // ۱ گزینه کاملاً دور از جواب
+        let far = n <= 12 ? n + 15 + Math.floor(Math.random() * 10) : Math.max(3, Math.floor(n / 3));
+        if (far === n || far === near1 || far === near2) far = n + 25;
+
+        const opts = shuffleArray([
+            correctStr,
+            `${toFa(near1)} ضلع`,
+            `${toFa(near2)} ضلع`,
+            `${toFa(far)} ضلع`
+        ]);
+
+        return {
+            q: `یکی از زاویه‌های داخلی یک بشقاب چندضلعی منتظم ${toFa(angle)} درجه است. آن ظرف چند ضلع دارد؟`,
+            opts,
+            ans: correctStr
+        };
+    }
+
+    function startCompGame() {
+        document.getElementById('compPhase1').style.display = 'none';
+        document.getElementById('compPhase2').style.display = 'block';
+
+        compScore = 0;
+        document.getElementById('compScoreDisplay').innerText = '۰';
+        loadNextCompQuestion();
+
+        clearInterval(compTimerInterval);
+        let timeLeft = 60;
+        document.getElementById('compTimerDisplay').innerText = '1:00';
+        compTimerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('compTimerDisplay').innerText = `0:${timeLeft < 10 ? '0' + timeLeft : timeLeft}`;
+            if (timeLeft <= 0) {
+                clearInterval(compTimerInterval);
+                finishCompGame();
+            }
+        }, 1000);
+    }
+
+    function abortCompGame() {
+        clearInterval(compTimerInterval);
+        openCompModal(activeCompKey);
+    }
+
+    function loadNextCompQuestion() {
+        const qObj = generateRandomCompQuestion(activeCompKey);
+        currentCompCorrectText = qObj.ans;
+        const qBox = document.getElementById('compQuestionBox');
+        if (qObj.html) {
+            qBox.innerHTML = qObj.html;
+        } else {
+            qBox.innerText = qObj.q;
+        }
+
+        const grid = document.getElementById('compOptionsGrid');
+        grid.innerHTML = qObj.opts.map(opt =>
+            `<button type="button" class="game-btn" onclick="handleCompAnswer(this)">${opt}</button>`
+        ).join('');
+    }
+
+    function handleCompAnswer(btnEl) {
+        const chosenText = btnEl.innerText.trim();
+        const isCorrect = (chosenText === currentCompCorrectText);
+        const allBtns = document.getElementById('compOptionsGrid').querySelectorAll('.game-btn');
+        allBtns.forEach(b => b.style.pointerEvents = 'none');
+
+        if (isCorrect) {
+            btnEl.classList.add('correct-ans');
+            compScore++;
+            document.getElementById('compScoreDisplay').innerText = toFa(compScore);
+        } else {
+            btnEl.classList.add('wrong-ans');
+            allBtns.forEach(b => {
+                if (b.innerText.trim() === currentCompCorrectText) b.classList.add('correct-ans');
+            });
+        }
+
+        setTimeout(() => {
+            loadNextCompQuestion();
+        }, 550);
+    }
+
+    function finishCompGame() {
+        document.getElementById('compPhase2').style.display = 'none';
+        document.getElementById('compPhase3').style.display = 'block';
+        document.getElementById('compEndScoreText').innerText = toFa(compScore);
+
+        const savedName = localStorage.getItem('nobelBot_myName') || '';
+        const savedPhone = localStorage.getItem('nobelBot_myPhone') || '';
+        document.getElementById('compPlayerName').value = savedName;
+        document.getElementById('compPlayerPhone').value = savedPhone;
+        validateCompInputs();
+    }
+
+    function validateCompInputs() {
+        const name = document.getElementById('compPlayerName').value.trim();
+        const phone = normalizePhone(document.getElementById('compPlayerPhone').value);
+        const valid = (name.length > 0 && /^09\d{9}$/.test(phone));
+        document.getElementById('compSubmitBtn').disabled = !valid;
+    }
+
+    function submitCompRecord() {
+        const name = document.getElementById('compPlayerName').value.trim();
+        const phone = normalizePhone(document.getElementById('compPlayerPhone').value);
+        if (!name || !/^09\d{9}$/.test(phone)) return;
+
+        localStorage.setItem('nobelBot_myName', name);
+        localStorage.setItem('nobelBot_myPhone', phone);
+
+        const storageKey = COMP_CONFIG[activeCompKey].storageKey;
+        let data = getLeaderboardData(storageKey);
+
+        const existing = data.find(item => normalizePhone(item.phone) === phone);
+        const bestScore = existing ? Math.max(existing.score, compScore) : compScore;
+
+        data = data.filter(item => normalizePhone(item.phone) !== phone);
+        data.push({ name, phone, score: bestScore });
+        data.sort((a, b) => b.score - a.score);
+
+        localStorage.setItem(storageKey, JSON.stringify(data));
+
+        const rank = data.findIndex(item => normalizePhone(item.phone) === phone) + 1;
+        document.getElementById('compFinalRankHeading').innerText = `رتبه شما: ${toFa(rank)} از ${toFa(data.length)}`;
+        document.getElementById('compUserSummaryBadge').innerText = `رتبه: ${toFa(rank)} | نام: ${name} | بهترین رکورد: ${toFa(bestScore)}`;
+
+        renderLeaderboard(storageKey, 'compFullLeaderboardList', null, 0);
+
+        document.getElementById('compPhase3').style.display = 'none';
+        document.getElementById('compPhase4').style.display = 'block';
+    }
+
+    function switchTab(tabName) {
+        activeTab = tabName;
+        document.getElementById('tabBtnPyth').classList.toggle('active', tabName === 'pyth');
+        document.getElementById('tabBtnPoly').classList.toggle('active', tabName === 'poly');
+        document.getElementById('tabBtnSym').classList.toggle('active', tabName === 'sym');
+        document.getElementById('tabBtnAngles').classList.toggle('active', tabName === 'angles');
+        document.getElementById('tabBtnParallel').classList.toggle('active', tabName === 'parallel');
+        document.getElementById('tabBtnPlate').classList.toggle('active', tabName === 'plate');
+
+        document.getElementById('panelPyth').classList.toggle('active', tabName === 'pyth');
+        document.getElementById('panelPoly').classList.toggle('active', tabName === 'poly');
+        document.getElementById('panelSym').classList.toggle('active', tabName === 'sym');
+        document.getElementById('panelAngles').classList.toggle('active', tabName === 'angles');
+        document.getElementById('panelParallel').classList.toggle('active', tabName === 'parallel');
+        document.getElementById('panelPlate').classList.toggle('active', tabName === 'plate');
+
+        const mainBtn = document.querySelector('.main-action-btn');
+        const btnText = document.getElementById('mainBtnText');
+        const btnIcon = document.getElementById('mainBtnIcon');
+
+        if (tabName === 'parallel') {
+            mainBtn.style.display = 'none';
+            updateParallelDiagram();
+        } else {
+            mainBtn.style.display = 'flex';
+        }
+
+        if (tabName === 'pyth') {
+            btnText.innerText = 'محاسبه ضلع سوم و رسم شکل';
+            btnIcon.className = 'fa-solid fa-calculator';
+        } else if (tabName === 'poly') {
+            btnText.innerText = 'محاسبه زوایا، قطرها و رسم چندضلعی';
+            btnIcon.className = 'fa-solid fa-draw-polygon';
+        } else if (tabName === 'sym') {
+            btnText.innerText = 'بررسی خط و مرکز تقارن';
+            btnIcon.className = 'fa-solid fa-border-all';
+        } else if (tabName === 'angles') {
+            btnText.innerText = angleSubMode === 'ext' ? 'محاسبه زوایای خارجی' : 'محاسبه زوایای داخلی';
+            btnIcon.className = 'fa-solid fa-compass-drafting';
+        } else if (tabName === 'plate') {
+            btnText.innerText = 'تشخیص تعداد اضلاع بشقاب و رسم شکل';
+            btnIcon.className = 'fa-solid fa-puzzle-piece';
+        }
+        renderAllFAIcons(document);
+    }
+
+    function resetParallelSection() {
+        transversalAngleDeg = 60;
+        const slider = document.getElementById('parallelAngleSlider');
+        if (slider) slider.value = 60;
+        updateParallelDiagram();
+    }
+
+    function setTransversalAngle(deg) {
+        transversalAngleDeg = Math.max(1, Math.min(179, Math.round(deg)));
+        const slider = document.getElementById('parallelAngleSlider');
+        if (slider) slider.value = transversalAngleDeg;
+        updateParallelDiagram();
+    }
+
+    function updateParallelDiagram() {
+        const cx = 210;
+        const cy = 195;
+        const y1 = 138;
+        const y2 = 252;
+        const rad = (transversalAngleDeg * Math.PI) / 180;
+        const cot = Math.cos(rad) / Math.sin(rad);
+
+        let yTop = 36;
+        let yBot = 354;
+        let xTop = cx + (cy - yTop) * cot;
+        let xBot = cx + (cy - yBot) * cot;
+
+        if (Math.abs(xTop - cx) > 200) {
+            const sign = xTop > cx ? 1 : -1;
+            const maxHalfW = 200;
+            xTop = cx + sign * maxHalfW;
+            xBot = cx - sign * maxHalfW;
+            const tan = Math.tan(rad);
+            const rawDy = maxHalfW * Math.abs(tan);
+            const effectiveDy = Math.max(76, rawDy);
+            yTop = cy - effectiveDy;
+            yBot = cy + effectiveDy;
+        }
+
+        const lineEl = document.getElementById('transversalLine');
+        if (!lineEl) return;
+        lineEl.setAttribute('x1', xTop.toFixed(1));
+        lineEl.setAttribute('y1', yTop.toFixed(1));
+        lineEl.setAttribute('x2', xBot.toFixed(1));
+        lineEl.setAttribute('y2', yBot.toFixed(1));
+
+        const hx = cx + (xTop - cx) * 0.82;
+        const hy = cy + (yTop - cy) * 0.82;
+        const handleEl = document.getElementById('redDragHandle');
+        handleEl.setAttribute('cx', hx.toFixed(1));
+        handleEl.setAttribute('cy', hy.toFixed(1));
+
+        const labelEl = document.getElementById('transversalLabel');
+        labelEl.setAttribute('x', Math.max(15, Math.min(395, xTop + (transversalAngleDeg < 90 ? 15 : -22))).toFixed(1));
+        labelEl.setAttribute('y', Math.max(20, yTop - 7).toFixed(1));
+
+        const badgeEl = document.getElementById('parallelAngleBadge');
+        if (badgeEl) badgeEl.innerText = `${transversalAngleDeg}°`;
+
+        const rawIx1 = cx + (cy - y1) * cot;
+        const rawIx2 = cx + (cy - y2) * cot;
+        const ix1 = Math.max(64, Math.min(356, rawIx1));
+        const ix2 = Math.max(64, Math.min(356, rawIx2));
+
+        const aRightTop = transversalAngleDeg;
+        const aLeftTop = 180 - transversalAngleDeg;
+        const isPerp = (transversalAngleDeg === 90);
+
+        const perpGroup = document.getElementById('perpMarkers');
+        if (perpGroup) perpGroup.style.display = isPerp ? 'block' : 'none';
+
+        const angles = [
+            { num: '۱', val: aRightTop, x: ix1 + 42, y: y1 - 16, color: '#e11d48' },
+            { num: '۲', val: aLeftTop,  x: ix1 - 42, y: y1 - 16, color: '#4f46e5' },
+            { num: '۳', val: aRightTop, x: ix1 - 42, y: y1 + 28, color: '#e11d48' },
+            { num: '۴', val: aLeftTop,  x: ix1 + 42, y: y1 + 28, color: '#4f46e5' },
+            { num: '۵', val: aRightTop, x: ix2 + 42, y: y2 - 16, color: '#e11d48' },
+            { num: '۶', val: aLeftTop,  x: ix2 - 42, y: y2 - 16, color: '#4f46e5' },
+            { num: '۷', val: aRightTop, x: ix2 - 42, y: y2 + 28, color: '#e11d48' },
+            { num: '۸', val: aLeftTop,  x: ix2 + 42, y: y2 + 28, color: '#4f46e5' }
+        ];
+
+        const overlay = document.getElementById('parallelAnglesOverlay');
+        overlay.innerHTML = angles.map(a => `
+            <text x="${a.x.toFixed(1)}" y="${a.y.toFixed(1)}" text-anchor="middle" fill="${a.color}" font-size="16" font-weight="bold" style="paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round;">∠${a.num}: ${a.val}°</text>
+        `).join('');
+
+        const resBox = document.getElementById('parallelResultBox');
+        const statusBanner = isPerp
+            ? `<div style="background: rgba(16, 185, 129, 0.14); color: #047857; padding: 10px 14px; border-radius: 12px; font-weight: bold; margin-bottom: 12px; border-right: 4px solid #10b981;">
+                وضعیت تعامد (عمود بودن): خط مورب بر هر دو خط موازی عمود است و تمام ۸ زاویه برابر با ۹۰° هستند!
+               </div>`
+            : `<div style="background: rgba(79, 70, 229, 0.08); color: var(--primary); padding: 10px 14px; border-radius: 12px; font-weight: bold; margin-bottom: 12px; border-right: 4px solid var(--primary);">
+                وضعیت توازی (خط مورب مایل): ۴ زاویه برابر با <span style="color:#e11d48;">${aRightTop}°</span> و ۴ زاویه مکمل آن‌ها برابر با <span style="color:#4f46e5;">${aLeftTop}°</span> هستند.
+               </div>`;
+
+        resBox.innerHTML = `
+            <div class="result-header">
+                <div class="result-title"><i class="fa-solid fa-check-double"></i> اندازه تمام ۸ زاویه ایجاد شده:</div>
+                <button type="button" class="reset-btn" onclick="resetParallelSection()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+            </div>
+            ${statusBanner}
+            <div class="poly-stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+                ${angles.map(a => `
+                    <div class="stat-item" style="padding: 8px 6px;">
+                        <div class="stat-label">زاویه ${a.num}</div>
+                        <div class="stat-val" style="color: ${a.color}; font-size: 15px;">${a.val}°</div>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="step-card" style="margin-bottom: 0;">
+                <strong>نکته کلیدی کتاب درسی:</strong><br>
+                • <b>زاویه‌های متقابل به رأس، متبادله و هم‌جهت با هم برابرند:</b><br>
+                <span style="color:#e11d48; font-weight:bold;">∠۱ = ∠۳ = ∠۵ = ∠۷ = ${aRightTop}°</span> &nbsp;|&nbsp;
+                <span style="color:#4f46e5; font-weight:bold;">∠۲ = ∠۴ = ∠۶ = ∠۸ = ${aLeftTop}°</span><br>
+                • <b>زاویه‌های مجاور مکمل‌اند:</b> <span style="direction:ltr; display:inline-block;">${aRightTop}° + ${aLeftTop}° = 180°</span>
+            </div>
+        ` + renderAparatVideoBlock('ntq9z47', 'اگه مفهوم توازی و تعامد رو نفهمیدی این ویدیو رو ببین :');
+        renderAllFAIcons(resBox);
+    }
+
+    function initParallelDrag() {
+        const svg = document.getElementById('parallelSvg');
+        const handle = document.getElementById('redDragHandle');
+        if (!svg || !handle) return;
+
+        function updateFromPointer(clientX, clientY) {
+            const rect = svg.getBoundingClientRect();
+            const scaleX = 420 / rect.width;
+            const scaleY = 390 / rect.height;
+            const svgX = (clientX - rect.left) * scaleX;
+            const svgY = (clientY - rect.top) * scaleY;
+
+            const cx = 210, cy = 195;
+            let deg = (Math.atan2(cy - svgY, svgX - cx) * 180) / Math.PI;
+            if (deg < 0) deg += 180;
+            setTransversalAngle(deg);
+        }
+
+        handle.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            isDraggingTransversal = true;
+            svg.style.cursor = 'grabbing';
+        });
+
+        svg.addEventListener('mousedown', (e) => {
+            isDraggingTransversal = true;
+            svg.style.cursor = 'grabbing';
+            updateFromPointer(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDraggingTransversal) return;
+            updateFromPointer(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDraggingTransversal) {
+                isDraggingTransversal = false;
+                svg.style.cursor = 'grab';
+            }
+        });
+
+        handle.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            isDraggingTransversal = true;
+        }, { passive: false });
+
+        svg.addEventListener('touchstart', (e) => {
+            isDraggingTransversal = true;
+            if (e.touches[0]) updateFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDraggingTransversal || !e.touches[0]) return;
+            updateFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            isDraggingTransversal = false;
+        });
+
+        updateParallelDiagram();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initParallelDrag();
+    });
+
+    function executeActiveTab() {
+        if (activeTab === 'pyth') {
+            calculatePythagoras();
+        } else if (activeTab === 'poly') {
+            calculatePolygon();
+        } else if (activeTab === 'sym') {
+            calculateSymmetry();
+        } else if (activeTab === 'angles') {
+            calculateAnglesSection();
+        } else if (activeTab === 'plate') {
+            calculateBrokenPlate();
+        }
+    }
+
+    // ================= بخش زوایای داخلی و خارجی =================
+    function setAngleSubMode(mode) {
+        angleSubMode = mode;
+        document.getElementById('angleSubBtnExt').classList.toggle('selected', mode === 'ext');
+        document.getElementById('angleSubBtnInt').classList.toggle('selected', mode === 'int');
+        document.getElementById('angleExtWrap').style.display = mode === 'ext' ? 'block' : 'none';
+        document.getElementById('angleIntWrap').style.display = mode === 'int' ? 'block' : 'none';
+
+        if (activeTab === 'angles') {
+            document.getElementById('mainBtnText').innerText = mode === 'ext' ? 'محاسبه زوایای خارجی' : 'محاسبه زوایای داخلی';
+        }
+
+        const box = document.getElementById('anglesResultBox');
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        box.innerHTML = '';
+    }
+
+    function resetAnglesSection() {
+        document.getElementById('extSidesInput').value = '';
+        document.getElementById('intSidesInput').value = '';
+        const box = document.getElementById('anglesResultBox');
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        box.innerHTML = '';
+        if (angleSubMode === 'ext') {
+            document.getElementById('extSidesInput').focus();
+        } else {
+            document.getElementById('intSidesInput').focus();
+        }
+    }
+
+    function calculateAnglesSection() {
+        const box = document.getElementById('anglesResultBox');
+
+        if (angleSubMode === 'ext') {
+            const raw = cleanNumber(document.getElementById('extSidesInput').value);
+            const headerHTML = `
+                <div class="result-header">
+                    <div class="result-title"><i class="fa-solid fa-check-double"></i> نتیجه محاسبه زوایای خارجی:</div>
+                    <button type="button" class="reset-btn" onclick="resetAnglesSection()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+                </div>
+            `;
+
+            if (!raw || !/^\d+$/.test(raw) || BigInt(raw) < 3n) {
+                box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> لطفاً تعداد اضلاع چندضلعی را به صورت عدد صحیح بزرگ‌تر یا مساوی <b>۳</b> وارد کنید.</div>`;
+                showBox(box);
+                return;
+            }
+
+            const n = BigInt(raw);
+            const eachExt = formatPreciseBigDiv(360n, n);
+
+            box.innerHTML = headerHTML + `
+                <div style="margin-bottom: 10px;">شکل: <b style="color: var(--primary);">${getPersianPolygonName(n)}</b></div>
+                <div class="poly-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">اندازه هر زاویه خارجی</div>
+                        <div class="stat-val">${eachExt}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">مجموع زوایای خارجی</div>
+                        <div class="stat-val">360°</div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <strong>راه‌حل تشریحی:</strong><br>
+                    • مجموع زوایای خارجی هر چندضلعی محدب همواره برابر با <b>360°</b> است.<br>
+                    • اندازه هر زاویه خارجی (در حالت منتظم):<br>
+                    <div style="direction: ltr; text-align: center; font-weight: bold; margin: 6px 0; color: var(--primary);">
+                        360° ÷ ${formatBigNum(n)} = ${eachExt}
+                    </div>
+                </div>
+            ` + renderAparatVideoBlock('txwh0j1', 'اگه مفهوم روش بدست آوردن زوایای داخلی و خارجی رو نفهمیدی این ویدیو رو ببین :');
+            showBox(box);
+        } else {
+            const raw = cleanNumber(document.getElementById('intSidesInput').value);
+            const headerHTML = `
+                <div class="result-header">
+                    <div class="result-title"><i class="fa-solid fa-check-double"></i> نتیجه محاسبه زوایای داخلی:</div>
+                    <button type="button" class="reset-btn" onclick="resetAnglesSection()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+                </div>
+            `;
+
+            if (!raw || !/^\d+$/.test(raw) || BigInt(raw) < 3n) {
+                box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> لطفاً تعداد اضلاع چندضلعی را به صورت عدد صحیح بزرگ‌تر یا مساوی <b>۳</b> وارد کنید.</div>`;
+                showBox(box);
+                return;
+            }
+
+            const n = BigInt(raw);
+            const sumInternal = (n - 2n) * 180n;
+            const eachInternal = formatPreciseBigDiv(sumInternal, n);
+
+            box.innerHTML = headerHTML + `
+                <div style="margin-bottom: 10px;">شکل: <b style="color: var(--primary);">${getPersianPolygonName(n)}</b></div>
+                <div class="poly-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">مجموع زوایای داخلی</div>
+                        <div class="stat-val">${formatBigNum(sumInternal)}°</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">اندازه هر زاویه داخلی</div>
+                        <div class="stat-val">${eachInternal}</div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <strong>راه‌حل تشریحی:</strong><br>
+                    • مجموع زوایای داخلی: <span style="direction:ltr; display:inline-block;">(${formatBigNum(n)} - 2) × 180° = ${formatBigNum(sumInternal)}°</span><br>
+                    • اندازه هر زاویه داخلی (در حالت منتظم): <span style="direction:ltr; display:inline-block;">${formatBigNum(sumInternal)}° ÷ ${formatBigNum(n)} = ${eachInternal}</span>
+                </div>
+            ` + renderAparatVideoBlock('txwh0j1', 'اگه مفهوم روش بدست آوردن زوایای داخلی و خارجی رو نفهمیدی این ویدیو رو ببین :');
+            showBox(box);
+        }
+    }
+
+    function cleanNumber(str) {
+        if (!str) return "";
+        return str.toString().trim()
+            .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+            .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+            .replace(/،/g, '.');
+    }
+
+    function formatNum(num) {
+        if (!isFinite(num)) return num.toString();
+        if (Number.isInteger(num)) return num.toLocaleString('en-US');
+        return Number(num.toFixed(4)).toString();
+    }
+
+    function formatBigNum(bigVal) {
+        return bigVal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function formatPreciseBigDiv(numeratorBig, denominatorBig) {
+        const whole = numeratorBig / denominatorBig;
+        const rem = numeratorBig % denominatorBig;
+        if (rem === 0n) return `${formatBigNum(whole)}°`;
+        const scaled = (numeratorBig * 10000n) / denominatorBig;
+        const intPart = scaled / 10000n;
+        let decPart = (scaled % 10000n).toString().padStart(4, '0').replace(/0+$/, '');
+        return decPart ? `${formatBigNum(intPart)}.${decPart}°` : `${formatBigNum(intPart)}°`;
+    }
+
+    function showBox(box) {
+        renderAllFAIcons(box);
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        void box.offsetWidth;
+        box.style.display = 'block';
+        box.classList.add('show-anim');
+    }
+
+    function getPersianPolygonName(n) {
+        const key = typeof n === 'bigint' ? (n <= 20n ? Number(n) : -1) : n;
+        const names = {
+            3: 'مثلث متساوی‌الاضلاع (۳ ضلعی منتظم)',
+            4: 'مربع (۴ ضلعی منتظم)',
+            5: 'پنج‌ضلعی منتظم',
+            6: 'شش‌ضلعی منتظم',
+            7: 'هفت‌ضلعی منتظم',
+            8: 'هشت‌ضلعی منتظم',
+            9: 'نُه‌ضلعی منتظم',
+            10: 'ده‌ضلعی منتظم',
+            11: 'یازده‌ضلعی منتظم',
+            12: 'دوازده‌ضلعی منتظم'
+        };
+        const label = typeof n === 'bigint' ? formatBigNum(n) : formatNum(n);
+        return names[key] || `${label}-ضلعی منتظم`;
+    }
+
+    // ================= ۱. فیثاغورس =================
+    function setMode(mode) {
+        calcMode = mode;
+        document.getElementById('modeHyp').classList.toggle('selected', mode === 'hyp');
+        document.getElementById('modeLeg').classList.toggle('selected', mode === 'leg');
+
+        const inputA = document.getElementById('sideA');
+        const inputB = document.getElementById('sideB');
+
+        if (mode === 'hyp') {
+            inputA.placeholder = "ضلع قائم اول (a)";
+            inputB.placeholder = "ضلع قائم دوم (b)";
+        } else {
+            inputA.placeholder = "اندازه وتر (c - بزرگ‌تر)";
+            inputB.placeholder = "اندازه ضلع قائم معلوم (a)";
+        }
+    }
+
+    function resetAll() {
+        document.getElementById('sideA').value = '';
+        document.getElementById('sideB').value = '';
+        const box = document.getElementById('resultBox');
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        box.innerHTML = '';
+        document.getElementById('sideA').focus();
+    }
+
+    function renderDiagram(aVal, bVal, cVal) {
+        const maxLeg = Math.max(aVal, bVal);
+        const scale = maxLeg > 0 ? 105 / maxLeg : 1;
+        const w = Math.max(55, Math.min(115, bVal * scale));
+        const h = Math.max(55, Math.min(115, aVal * scale));
+
+        const x0 = 140;
+        const y0 = 160;
+        const x1 = x0 + w;
+        const y1 = y0;
+        const x2 = x0;
+        const y2 = y0 - h;
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const nx = -dy;
+        const ny = dx;
+
+        const x3 = x2 + nx;
+        const y3 = y2 + ny;
+        const x4 = x1 + nx;
+        const y4 = y1 + ny;
+
+        const hypCenterX = (x1 + x2 + x3 + x4) / 4;
+        const hypCenterY = (y1 + y2 + y3 + y4) / 4;
+
+        const aSq = formatNum(aVal * aVal);
+        const bSq = formatNum(bVal * bVal);
+        const cSq = formatNum(cVal * cVal);
+
+        return `
+        <div class="visual-box">
+            <svg viewBox="0 0 380 285" width="100%" style="max-width: 360px; height: auto; overflow: visible;">
+                <rect x="${x0 - h}" y="${y2}" width="${h}" height="${h}" fill="rgba(79, 70, 229, 0.14)" stroke="#4f46e5" stroke-width="2" rx="4"/>
+                <text x="${x0 - h/2}" y="${y2 + h/2}" text-anchor="middle" dominant-baseline="middle" fill="#4f46e5" font-size="11" font-weight="bold">a² = ${aSq}</text>
+
+                <rect x="${x0}" y="${y0}" width="${w}" height="${w}" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2" rx="4"/>
+                <text x="${x0 + w/2}" y="${y0 + w/2}" text-anchor="middle" dominant-baseline="middle" fill="#059669" font-size="11" font-weight="bold">b² = ${bSq}</text>
+
+                <polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3} ${x4},${y4}" fill="rgba(225, 29, 72, 0.12)" stroke="#e11d48" stroke-width="2"/>
+                <text x="${hypCenterX}" y="${hypCenterY}" text-anchor="middle" dominant-baseline="middle" fill="#e11d48" font-size="11" font-weight="bold">c² = ${cSq}</text>
+
+                <polygon points="${x0},${y0} ${x1},${y1} ${x2},${y2}" fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="3"/>
+                <polyline points="${x0 + 14},${y0} ${x0 + 14},${y0 - 14} ${x0},${y0 - 14}" fill="none" stroke="#e11d48" stroke-width="2"/>
+
+                <text x="${x0 - 8}" y="${y0 - h/2}" text-anchor="end" fill="#1e1b4b" font-size="12" font-weight="bold">a = ${formatNum(aVal)}</text>
+                <text x="${x0 + w/2}" y="${y0 - 6}" text-anchor="middle" fill="#1e1b4b" font-size="12" font-weight="bold">b = ${formatNum(bVal)}</text>
+                <text x="${(x1 + x2)/2 + 12}" y="${(y1 + y2)/2 - 8}" text-anchor="start" fill="#e11d48" font-size="12" font-weight="bold">c = ${formatNum(cVal)}</text>
+            </svg>
+
+            <div class="visual-caption">
+                <i class="fa-solid fa-shapes" style="color: var(--primary); margin-left: 6px;"></i>
+                <strong>توضیح تصویری شکل بالا:</strong><br>
+                در هر مثلث قائم‌الزاویه، اگر روی هر سه ضلع یک مربع بسازیم، مساحت مربعِ روی وتر (<b style="color:#e11d48;">${cSq}</b>) دقیقاً برابر است با مجموع مساحت دو مربعِ دیگر (<b style="color:#4f46e5;">${aSq}</b> + <b style="color:#059669;">${bSq}</b>).
+            </div>
+        </div>
+        `;
+    }
+
+    function calculatePythagoras() {
+        const raw1 = cleanNumber(document.getElementById('sideA').value);
+        const raw2 = cleanNumber(document.getElementById('sideB').value);
+        const box = document.getElementById('resultBox');
+
+        const headerHTML = `
+            <div class="result-header">
+                <div class="result-title"><i class="fa-solid fa-check-double"></i> نتیجه و راه‌حل فیثاغورس:</div>
+                <button type="button" class="reset-btn" onclick="resetAll()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+            </div>
+        `;
+
+        const v1 = parseFloat(raw1);
+        const v2 = parseFloat(raw2);
+
+        if (isNaN(v1) || isNaN(v2) || v1 <= 0 || v2 <= 0) {
+            box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> لطفاً اندازه هر دو ضلع را به صورت عدد مثبت معتبر وارد کنید.</div>`;
+            showBox(box);
+            return;
+        }
+
+        let aVal, bVal, cVal, solutionHTML;
+
+        if (calcMode === 'hyp') {
+            aVal = v1;
+            bVal = v2;
+            const cSquared = (aVal * aVal) + (bVal * bVal);
+            cVal = Math.sqrt(cSquared);
+
+            solutionHTML = `
+                <div>اندازه ضلع سوم (<b>وتر مثلث</b>) برابر است با:</div>
+                <div style="font-size: 26px; color: var(--primary); text-align: center; font-weight: bold; margin: 10px 0;">
+                    c = ${formatNum(cVal)}
+                </div>
+                <div class="step-card">
+                    <strong>راه‌حل تشریحی (قضیه فیثاغورس):</strong><br>
+                    مجموع توان دوم دو ضلع زاویه قائمه برابر است با توان دوم وتر:<br>
+                    <div style="direction: ltr; text-align: center; font-weight: bold; margin-top: 6px; color: var(--primary);">
+                        c² = a² + b² <br>
+                        c² = (${formatNum(aVal)})² + (${formatNum(bVal)})² = ${formatNum(aVal * aVal)} + ${formatNum(bVal * bVal)} = ${formatNum(cSquared)} <br>
+                        c = √${formatNum(cSquared)} = ${formatNum(cVal)}
+                    </div>
+                </div>
+            `;
+        } else {
+            if (v1 <= v2) {
+                box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> در مثلث قائم‌الزاویه، <b>وتر (عدد اول)</b> باید بزرگ‌تر از ضلع قائم (عدد دوم) باشد.</div>`;
+                showBox(box);
+                return;
+            }
+            cVal = v1;
+            aVal = v2;
+            const bSquared = (cVal * cVal) - (aVal * aVal);
+            bVal = Math.sqrt(bSquared);
+
+            solutionHTML = `
+                <div>اندازه ضلع سوم (<b>ضلع قائم مجهول</b>) برابر است با:</div>
+                <div style="font-size: 26px; color: var(--success); text-align: center; font-weight: bold; margin: 10px 0;">
+                    b = ${formatNum(bVal)}
+                </div>
+                <div class="step-card">
+                    <strong>راه‌حل تشریحی (قضیه فیثاغورس):</strong><br>
+                    چون مجموع توان دوم دو ضلع قائم برابر توان دوم وتر است، برای یافتن ضلع قائم مجهول داریم:<br>
+                    <div style="direction: ltr; text-align: center; font-weight: bold; margin-top: 6px; color: var(--primary);">
+                        a² + b² = c²  ⇒  b² = c² - a² <br>
+                        b² = (${formatNum(cVal)})² - (${formatNum(aVal)})² = ${formatNum(cVal * cVal)} - ${formatNum(aVal * aVal)} = ${formatNum(bSquared)} <br>
+                        b = √${formatNum(bSquared)} = ${formatNum(bVal)}
+                    </div>
+                </div>
+            `;
+        }
+
+        box.innerHTML = headerHTML + solutionHTML + renderDiagram(aVal, bVal, cVal);
+        showBox(box);
+    }
+
+    // ================= ۲. چندضلعی‌ها (رسم واقعی چندضلعی بدون تبدیل به دایره) =================
+    function resetPolygon() {
+        document.getElementById('polySidesInput').value = '';
+        const box = document.getElementById('polyResultBox');
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        box.innerHTML = '';
+        document.getElementById('polySidesInput').focus();
+    }
+
+    function renderPolygonDiagram(nBig) {
+        const exactSides = nBig > 1500n ? 1500 : Number(nBig);
+        const cx = 210, cy = 210, r = 175;
+        let pts = [];
+        for (let i = 0; i < exactSides; i++) {
+            const angle = -Math.PI / 2 + (2 * Math.PI * i) / exactSides;
+            pts.push({
+                x: cx + r * Math.cos(angle),
+                y: cy + r * Math.sin(angle)
+            });
+        }
+
+        const polyStr = pts.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+        let diagonalsSVG = '';
+
+        if (exactSides <= 16) {
+            for (let i = 0; i < exactSides; i++) {
+                for (let j = i + 2; j < exactSides; j++) {
+                    if (i === 0 && j === exactSides - 1) continue;
+                    const isFromTop = (i === 0);
+                    diagonalsSVG += `<line x1="${pts[i].x.toFixed(2)}" y1="${pts[i].y.toFixed(2)}" x2="${pts[j].x.toFixed(2)}" y2="${pts[j].y.toFixed(2)}" stroke="${isFromTop ? '#e11d48' : 'rgba(79, 70, 229, 0.25)'}" stroke-width="${isFromTop ? '1.6' : '1'}" stroke-dasharray="${isFromTop ? '' : '3,3'}"/>`;
+                }
+            }
+        } else {
+            for (let j = 2; j < exactSides - 1; j++) {
+                diagonalsSVG += `<line x1="${pts[0].x.toFixed(2)}" y1="${pts[0].y.toFixed(2)}" x2="${pts[j].x.toFixed(2)}" y2="${pts[j].y.toFixed(2)}" stroke="rgba(225, 29, 72, 0.25)" stroke-width="${exactSides > 60 ? '0.45' : '0.85'}"/>`;
+            }
+        }
+
+        const vertexRadius = exactSides > 60 ? 1.15 : (exactSides > 35 ? 1.9 : 3.5);
+        const strokeWidth = exactSides > 60 ? 0.9 : 2.3;
+        let dotsSVG = pts.map((p, idx) => `<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${idx === 0 ? Math.max(2.2, vertexRadius * 1.4) : vertexRadius}" fill="${idx === 0 ? '#e11d48' : '#4f46e5'}"/>`).join('');
+
+        const noteText = `این شکل به صورت یک چندضلعی واقعی با <b>${formatBigNum(nBig)} ضلع</b> و <b>${formatBigNum(nBig)} رأس</b> رسم شده است (نه دایره).`;
+
+        return `
+        <div class="visual-box">
+            <div class="svg-viewport">
+                <svg viewBox="0 0 420 420" width="100%" style="height: auto; display: block;">
+                    ${diagonalsSVG}
+                    <polygon points="${polyStr}" fill="rgba(79, 70, 229, 0.1)" stroke="#4f46e5" stroke-width="${strokeWidth}" stroke-linejoin="miter"/>
+                    ${dotsSVG}
+                </svg>
+            </div>
+
+            <div class="visual-caption">
+                <i class="fa-solid fa-draw-polygon" style="color: var(--primary); margin-left: 6px;"></i>
+                <strong>توضیح شکل:</strong> ${noteText}
+            </div>
+        </div>
+        `;
+    }
+
+    function renderAparatVideoBlock(videoHash, captionText) {
+        return `
+        <div class="step-card" style="margin-top: 16px; padding: 16px; background: rgba(255, 255, 255, 0.92); border: 1.5px solid rgba(79, 70, 229, 0.2); border-right: 4px solid var(--primary); border-radius: 16px; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.08);">
+            <div style="font-weight: bold; color: var(--text-dark); font-size: 14px; margin-bottom: 12px; text-align: right; line-height: 1.8;">
+                ${captionText}
+            </div>
+            <div style="position: relative; width: 100%; padding-top: 56.25%; border-radius: 14px; overflow: hidden; background: #0f172a; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);">
+                <iframe
+                    src="https://www.aparat.com/video/video/embed/videohash/${videoHash}/vt/frame"
+                    allowfullscreen="true"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+                </iframe>
+            </div>
+        </div>
+        `;
+    }
+
+    function calculatePolygon() {
+        const raw = cleanNumber(document.getElementById('polySidesInput').value);
+        const box = document.getElementById('polyResultBox');
+
+        const headerHTML = `
+            <div class="result-header">
+                <div class="result-title"><i class="fa-solid fa-check-double"></i> مشخصات کامل چندضلعی:</div>
+                <button type="button" class="reset-btn" onclick="resetPolygon()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+            </div>
+        `;
+
+        if (!raw || !/^\d+$/.test(raw) || BigInt(raw) < 3n) {
+            box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> لطفاً یک عدد صحیح بزرگ‌تر یا مساوی <b>۳</b> برای تعداد اضلاع وارد کنید.</div>`;
+            showBox(box);
+            return;
+        }
+
+        const n = BigInt(raw);
+        const sumInternal = (n - 2n) * 180n;
+        const oneInternal = formatPreciseBigDiv(sumInternal, n);
+        const oneExternal = formatPreciseBigDiv(360n, n);
+        const diagOneVertex = n - 3n;
+        const totalDiagonals = (n * (n - 3n)) / 2n;
+
+        const statsHTML = `
+            <div>نام شکل در حالت منتظم: <b style="color: var(--primary); font-size: 16px;">${getPersianPolygonName(n)}</b></div>
+            <div class="poly-stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">مجموع زوایای داخلی</div>
+                    <div class="stat-val">${formatBigNum(sumInternal)}°</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">اندازه هر زاویه داخلی (منتظم)</div>
+                    <div class="stat-val">${oneInternal}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">مجموع زوایای خارجی</div>
+                    <div class="stat-val">360°</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">اندازه هر زاویه خارجی (منتظم)</div>
+                    <div class="stat-val">${oneExternal}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">قطرهای رسم‌شده از یک رأس</div>
+                    <div class="stat-val">${formatBigNum(diagOneVertex)}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">تعداد کل قطرها</div>
+                    <div class="stat-val">${formatBigNum(totalDiagonals)}</div>
+                </div>
+            </div>
+            <div class="step-card">
+                <strong>فرمول‌ها و راه‌حل تشریحی (برای برگه امتحان):</strong><br>
+                • مجموع زوایای داخلی: <span style="direction:ltr; display:inline-block;">(${formatBigNum(n)} - 2) × 180 = ${formatBigNum(sumInternal)}°</span><br>
+                • هر زاویه داخلی منتظم: <span style="direction:ltr; display:inline-block;">${formatBigNum(sumInternal)} ÷ ${formatBigNum(n)} = ${oneInternal}</span><br>
+                • هر زاویه خارجی منتظم: <span style="direction:ltr; display:inline-block;">360 ÷ ${formatBigNum(n)} = ${oneExternal}</span><br>
+                • تعداد کل قطرها: <span style="direction:ltr; display:inline-block;">[${formatBigNum(n)} × (${formatBigNum(n)} - 3)] ÷ 2 = ${formatBigNum(totalDiagonals)}</span>
+            </div>
+        `;
+
+        box.innerHTML = headerHTML + statsHTML + renderPolygonDiagram(n) + renderAparatVideoBlock('bbxu579', 'اگه هنوز مفهوم چند ضلعی ها رو نفهمیدی این ویدیو رو ببین :');
+        showBox(box);
+    }
+
+    // ================= ۳. تقارن (رسم واقعی دقیقاً n ضلع و n خط تقارن بدون تبدیل به دایره) =================
+    function setSymMode(mode) {
+        symMode = mode;
+        document.getElementById('symModeReg').classList.toggle('selected', mode === 'reg');
+        document.getElementById('symModeSpec').classList.toggle('selected', mode === 'spec');
+        document.getElementById('symRegWrap').style.display = mode === 'reg' ? 'block' : 'none';
+        document.getElementById('symSpecWrap').style.display = mode === 'spec' ? 'block' : 'none';
+        if (mode === 'spec') {
+            calculateSymmetry();
+        }
+    }
+
+    function resetSymmetry() {
+        document.getElementById('symSidesInput').value = '';
+        symRotationDeg = 0;
+        const box = document.getElementById('symResultBox');
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        box.innerHTML = '';
+        if (symMode === 'reg') document.getElementById('symSidesInput').focus();
+    }
+
+    function toggleSymmetryRotation() {
+        symRotationDeg = (symRotationDeg === 0) ? 180 : 0;
+        const group = document.getElementById('symRotateGroup');
+        const statusEl = document.getElementById('symRotateStatus');
+        if (group) {
+            group.style.transform = `rotate(${symRotationDeg}deg)`;
+        }
+        if (statusEl) {
+            const hasCenter = statusEl.dataset.hasCenter === 'true';
+            if (symRotationDeg === 180) {
+                statusEl.innerHTML = hasCenter
+                    ? `<span style="color:#059669; font-weight:bold;">شکل ۱۸۰ درجه چرخید و دقیقاً روی شکل اولیه منطبق شد (مرکز تقارن دارد).</span>`
+                    : `<span style="color:#e11d48; font-weight:bold;">شکل ۱۸۰ درجه چرخید اما روی حالت اولیه منطبق نشد (مرکز تقارن ندارد).</span>`;
+            } else {
+                statusEl.innerHTML = `برای مشاهده انطباق شکل با چرخش ۱۸۰ درجه، دکمه بالا را بزنید.`;
+            }
+        }
+    }
+
+    function renderRegularSymmetrySVG(nBig) {
+        const exactSides = nBig > 1500n ? 1500 : Number(nBig);
+        const cx = 210, cy = 210, r = 175;
+        let pts = [];
+        for (let i = 0; i < exactSides; i++) {
+            const angle = -Math.PI / 2 + (2 * Math.PI * i) / exactSides;
+            pts.push({
+                x: cx + r * Math.cos(angle),
+                y: cy + r * Math.sin(angle)
+            });
+        }
+        const polyStr = pts.map(p => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+        const hasCenter = (nBig % 2n === 0n);
+
+        const axisStrokeWidth = exactSides > 60 ? 0.35 : (exactSides > 30 ? 0.7 : 1.5);
+        const axisOpacity = exactSides > 60 ? 0.42 : (exactSides > 30 ? 0.65 : 0.9);
+        let axesSVG = '';
+        for (let i = 0; i < exactSides; i++) {
+            const theta = -Math.PI / 2 + (Math.PI * i) / exactSides;
+            const x1 = cx + (r + 22) * Math.cos(theta);
+            const y1 = cy + (r + 22) * Math.sin(theta);
+            const x2 = cx - (r + 22) * Math.cos(theta);
+            const y2 = cy - (r + 22) * Math.sin(theta);
+            axesSVG += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="rgba(225, 29, 72, ${axisOpacity})" stroke-width="${axisStrokeWidth}" stroke-dasharray="3,2"/>`;
+        }
+
+        const vertexRadius = exactSides > 60 ? 1.15 : (exactSides > 35 ? 1.9 : 3.2);
+        const polyStrokeWidth = exactSides > 60 ? 0.9 : 2.3;
+        const verticesSVG = pts.map((p, idx) => `<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${idx === 0 ? Math.max(2.2, vertexRadius * 1.4) : vertexRadius}" fill="${idx === 0 ? '#f59e0b' : '#4f46e5'}"/>`).join('');
+
+        const centerDotSVG = hasCenter
+            ? `<circle class="center-dot-anim" cx="${cx}" cy="${cy}" r="5.5" fill="#10b981" stroke="#fff" stroke-width="1.8"/>
+               <text x="${cx}" y="${cy - 12}" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">مرکز تقارن (O)</text>`
+            : '';
+
+        return `
+        <div class="visual-box">
+            <div class="svg-viewport">
+                <svg viewBox="0 0 420 420" width="100%" style="height: auto; display: block;">
+                    <polygon points="${polyStr}" fill="none" stroke="rgba(148, 163, 184, 0.55)" stroke-width="${polyStrokeWidth}" stroke-dasharray="3,2"/>
+                    <g id="symRotateGroup" class="sym-rotate-group">
+                        <polygon points="${polyStr}" fill="rgba(79, 70, 229, 0.12)" stroke="#4f46e5" stroke-width="${polyStrokeWidth}" stroke-linejoin="miter"/>
+                        ${axesSVG}
+                        ${verticesSVG}
+                    </g>
+                    ${centerDotSVG}
+                </svg>
+            </div>
+
+            <div>
+                <button type="button" class="rotate-test-btn" onclick="toggleSymmetryRotation()">
+                    <i class="fa-solid fa-rotate-right"></i> تست چرخش ۱۸۰ درجه (مرکز تقارن)
+                </button>
+            </div>
+            <div id="symRotateStatus" data-has-center="${hasCenter}" class="visual-caption">
+                شکل بالا یک چندضلعی واقعی با <b>${formatBigNum(nBig)} ضلع</b> و <b>${formatBigNum(nBig)} خط تقارن قرمز</b> است (نه دایره).
+            </div>
+        </div>
+        `;
+    }
+
+    function renderSpecialSymmetrySVG(type) {
+        const cx = 200, cy = 140;
+        let shapePoints = '';
+        let topMarker = { x: 200, y: 80 };
+        let axesSVG = '';
+        let hasCenter = false;
+        let hasAxis = false;
+
+        if (type === 'parallelogram') {
+            shapePoints = '130,90 290,90 270,190 110,190';
+            topMarker = { x: 130, y: 90 };
+            hasCenter = true;
+            hasAxis = false;
+            axesSVG = `<line x1="130" y1="90" x2="270" y2="190" stroke="rgba(148,163,184,0.55)" stroke-width="1.4" stroke-dasharray="4,4"/>
+                       <line x1="290" y1="90" x2="110" y2="190" stroke="rgba(148,163,184,0.55)" stroke-width="1.4" stroke-dasharray="4,4"/>`;
+        } else if (type === 'isosceles_trapezoid') {
+            shapePoints = '150,88 250,88 290,192 110,192';
+            topMarker = { x: 150, y: 88 };
+            hasCenter = false;
+            hasAxis = true;
+            axesSVG = `<line x1="200" y1="62" x2="200" y2="218" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+        } else if (type === 'right_trapezoid') {
+            shapePoints = '135,88 230,88 280,192 135,192';
+            topMarker = { x: 135, y: 88 };
+            hasCenter = false;
+            hasAxis = false;
+        } else if (type === 'rhombus') {
+            shapePoints = '200,65 285,140 200,215 115,140';
+            topMarker = { x: 200, y: 65 };
+            hasCenter = true;
+            hasAxis = true;
+            axesSVG = `<line x1="200" y1="48" x2="200" y2="232" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4"/>
+                       <line x1="98" y1="140" x2="302" y2="140" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4"/>`;
+        } else if (type === 'rectangle') {
+            shapePoints = '115,88 285,88 285,192 115,192';
+            topMarker = { x: 115, y: 88 };
+            hasCenter = true;
+            hasAxis = true;
+            axesSVG = `<line x1="200" y1="62" x2="200" y2="218" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4"/>
+                       <line x1="95" y1="140" x2="305" y2="140" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,4"/>`;
+        } else if (type === 'isosceles_triangle') {
+            shapePoints = '200,68 275,198 125,198';
+            topMarker = { x: 200, y: 68 };
+            hasCenter = false;
+            hasAxis = true;
+            axesSVG = `<line x1="200" y1="50" x2="200" y2="218" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="6,4"/>`;
+        } else {
+            shapePoints = '130,95 260,78 290,170 180,202 112,158';
+            topMarker = { x: 260, y: 78 };
+            hasCenter = false;
+            hasAxis = false;
+        }
+
+        const centerDotSVG = hasCenter
+            ? `<circle class="center-dot-anim" cx="${cx}" cy="${cy}" r="6" fill="#10b981" stroke="#fff" stroke-width="2"/>
+               <text x="${cx}" y="${cy - 14}" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">مرکز تقارن (O)</text>`
+            : '';
+
+        return `
+        <div class="visual-box">
+            <div class="svg-viewport">
+                <svg viewBox="0 0 400 280" width="100%" style="height: auto; display: block;">
+                    <polygon points="${shapePoints}" fill="none" stroke="rgba(148, 163, 184, 0.55)" stroke-width="2" stroke-dasharray="4,4"/>
+                    <g id="symRotateGroup" class="sym-special-rotate-group">
+                        <polygon points="${shapePoints}" fill="rgba(79, 70, 229, 0.14)" stroke="#4f46e5" stroke-width="2.8"/>
+                        <circle cx="${topMarker.x}" cy="${topMarker.y}" r="5" fill="#f59e0b"/>
+                        ${axesSVG}
+                    </g>
+                    ${centerDotSVG}
+                </svg>
+            </div>
+
+            <div>
+                <button type="button" class="rotate-test-btn" onclick="toggleSymmetryRotation()">
+                    <i class="fa-solid fa-rotate-right"></i> تست چرخش ۱۸۰ درجه (مرکز تقارن)
+                </button>
+            </div>
+            <div id="symRotateStatus" data-has-center="${hasCenter}" class="visual-caption">
+                ${hasAxis ? 'خط‌چین قرمز <b>محور تقارن</b> شکل است. ' : 'این شکل <b>خط تقارن ندارد</b>. '}برای تست مرکز تقارن، دکمه چرخش ۱۸۰ درجه را بزنید.
+            </div>
+        </div>
+        `;
+    }
+
+    function calculateSymmetry() {
+        const box = document.getElementById('symResultBox');
+        symRotationDeg = 0;
+
+        const headerHTML = `
+            <div class="result-header">
+                <div class="result-title"><i class="fa-solid fa-check-double"></i> نتیجه بررسی تقارن:</div>
+                <button type="button" class="reset-btn" onclick="resetSymmetry()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+            </div>
+        `;
+
+        if (symMode === 'reg') {
+            const raw = cleanNumber(document.getElementById('symSidesInput').value);
+            if (!raw || !/^\d+$/.test(raw) || BigInt(raw) < 3n) {
+                box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> لطفاً تعداد اضلاع چندضلعی منتظم را به صورت عدد صحیح بزرگ‌تر یا مساوی <b>۳</b> وارد کنید.</div>`;
+                showBox(box);
+                return;
+            }
+
+            const n = BigInt(raw);
+            const isEven = (n % 2n === 0n);
+
+            const infoHTML = `
+                <div style="margin-bottom: 10px;">شکل انتخابی: <b style="color: var(--primary); font-size: 16px;">${getPersianPolygonName(n)}</b></div>
+                <div class="poly-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">وضعیت خط تقارن</div>
+                        <div style="color: var(--success); font-weight: bold; font-size: 15px;">دارد (${formatBigNum(n)} محور تقارن)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">وضعیت مرکز تقارن</div>
+                        <div style="color: ${isEven ? 'var(--success)' : '#e11d48'}; font-weight: bold; font-size: 15px;">
+                            ${isEven ? 'دارد (در مرکز شکل)' : 'ندارد'}
+                        </div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <strong>توضیح هندسی و محل تقارن‌ها:</strong><br>
+                    • <b>محل خطوط تقارن:</b> هر چندضلعی منتظم به تعداد اضلاعش محور تقارن دارد. ${isEven
+                        ? `چون تعداد اضلاع زوج است، نیمی از محورها از <b>دو رأس روبه‌رو</b> و نیمی دیگر از <b>وسط دو ضلع روبه‌رو</b> می‌گذرند.`
+                        : `چون تعداد اضلاع فرد است، تمام محورها از <b>هر رأس به وسط ضلع روبه‌رو</b> رسم می‌شوند.`}<br>
+                    • <b>محل مرکز تقارن:</b> ${isEven
+                        ? `چون <b>${formatBigNum(n)}</b> عددی <b>زوج</b> است، مرکز تقارن دارد و محل آن دقیقاً در <b>نقطه مرکز شکل (محل تقاطع محورهای تقارن)</b> است.`
+                        : `چون <b>${formatBigNum(n)}</b> عددی <b>فرد</b> است، با دوران ۱۸۰ درجه رأس‌ها روی هم قرار نمی‌گیرند؛ پس <b>مرکز تقارن ندارد</b>.`}
+                </div>
+            `;
+
+            box.innerHTML = headerHTML + infoHTML + renderRegularSymmetrySVG(n) + renderAparatVideoBlock('dghh9hf', 'اگه مفهوم تقارن مرکزی و محوری رو نفهمیدی این ویدیو رو ببین :');
+            showBox(box);
+        } else {
+            const specType = document.getElementById('symSpecSelect').value;
+            const infoMap = {
+                parallelogram: {
+                    title: 'متوازی‌الأضلاع (غیرمستطیل و غیرلوزی)',
+                    axisText: 'خط تقارن ندارد (۰ محور)',
+                    axisColor: '#e11d48',
+                    centerText: 'دارد (محل برخورد دو قطر)',
+                    centerColor: 'var(--success)',
+                    desc: '• <b>خط تقارن:</b> <b>ندارد</b>. اگر متوازی‌الأضلاع را روی قطرش تا کنیم، دو نیمه شکل روی هم منطبق نمی‌شوند.<br>• <b>مرکز تقارن:</b> <b>دارد</b>. محل تقاطع دو قطر متوازی‌الأضلاع، مرکز تقارن آن است و با چرخش ۱۸۰ درجه روی خودش می‌افتد.'
+                },
+                isosceles_trapezoid: {
+                    title: 'ذوزنقه متساوی‌الساقین',
+                    axisText: 'دارد (۱ محور تقارن)',
+                    axisColor: 'var(--success)',
+                    centerText: 'ندارد',
+                    centerColor: '#e11d48',
+                    desc: '• <b>محل خط تقارن:</b> <b>دارد (۱ عدد)</b>. خطی که از وسط دو قاعده موازی می‌گذرد (عمودمنصف قاعده‌ها) تنها محور تقارن آن است.<br>• <b>مرکز تقارن:</b> <b>ندارد</b>. با چرخش ۱۸۰ درجه، قاعده کوچک و بزرگ جابه‌جا می‌شوند و روی هم نمی‌افتند.'
+                },
+                right_trapezoid: {
+                    title: 'ذوزنقه قائم‌الزاویه',
+                    axisText: 'خط تقارن ندارد (۰ محور)',
+                    axisColor: '#e11d48',
+                    centerText: 'ندارد',
+                    centerColor: '#e11d48',
+                    desc: '• <b>خط تقارن:</b> <b>ندارد</b>.<br>• <b>مرکز تقارن:</b> <b>ندارد</b>. این شکل هیچ‌گونه تقارن محوری یا مرکزی ندارد.'
+                },
+                rhombus: {
+                    title: 'لوزی (غیرمربع)',
+                    axisText: 'دارد (۲ محور تقارن)',
+                    axisColor: 'var(--success)',
+                    centerText: 'دارد (محل برخورد دو قطر)',
+                    centerColor: 'var(--success)',
+                    desc: '• <b>محل خطوط تقارن:</b> <b>دارد (۲ عدد)</b>. دو قطر لوزی بر هم عمودند و هر دو محور تقارن آن هستند.<br>• <b>محل مرکز تقارن:</b> <b>دارد</b>. نقطه برخورد دو قطر لوزی مرکز تقارن آن است.'
+                },
+                rectangle: {
+                    title: 'مستطیل (غیرمربع)',
+                    axisText: 'دارد (۲ محور تقارن)',
+                    axisColor: 'var(--success)',
+                    centerText: 'دارد (محل برخورد دو قطر)',
+                    centerColor: 'var(--success)',
+                    desc: '• <b>محل خطوط تقارن:</b> <b>دارد (۲ عدد)</b>. خط‌هایی که از وسط اضلاع روبه‌رو می‌گذرند (عمودمنصف اضلاع) محورهای تقارن مستطیل‌اند (نکته: قطرهای مستطیل محور تقارن نیستند!).<br>• <b>محل مرکز تقارن:</b> <b>دارد</b>. نقطه تقاطع دو قطر مرکز تقارن آن است.'
+                },
+                isosceles_triangle: {
+                    title: 'مثلث متساوی‌الساقین (غیرمتساوی‌الاضلاع)',
+                    axisText: 'دارد (۱ محور تقارن)',
+                    axisColor: 'var(--success)',
+                    centerText: 'ندارد',
+                    centerColor: '#e11d48',
+                    desc: '• <b>محل خط تقارن:</b> <b>دارد (۱ عدد)</b>. ارتفاع وارد بر قاعده (عمودمنصف قاعده) تنها محور تقارن آن است.<br>• <b>مرکز تقارن:</b> <b>ندارد</b>. با چرخش ۱۸۰ درجه مثلث وارونه می‌شود و روی خودش نمی‌افتد.'
+                },
+                scalene_poly: {
+                    title: 'چندضلعی نامنظم دلخواه',
+                    axisText: 'خط تقارن ندارد (۰ محور)',
+                    axisColor: '#e11d48',
+                    centerText: 'ندارد',
+                    centerColor: '#e11d48',
+                    desc: '• <b>خط تقارن:</b> <b>ندارد</b>.<br>• <b>مرکز تقارن:</b> <b>ندارد</b>. در چندضلعی‌های نامنظم به دلیل برابر نبودن اضلاع و زوایا، تقارن محوری و مرکزی وجود ندارد.'
+                }
+            };
+
+            const item = infoMap[specType];
+            const infoHTML = `
+                <div style="margin-bottom: 10px;">شکل انتخابی: <b style="color: var(--primary); font-size: 16px;">${item.title}</b></div>
+                <div class="poly-stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">وضعیت خط تقارن</div>
+                        <div style="color: ${item.axisColor}; font-weight: bold; font-size: 15px;">${item.axisText}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">وضعیت مرکز تقارن</div>
+                        <div style="color: ${item.centerColor}; font-weight: bold; font-size: 15px;">${item.centerText}</div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <strong>توضیح هندسی:</strong><br>
+                    ${item.desc}
+                </div>
+            `;
+
+            box.innerHTML = headerHTML + infoHTML + renderSpecialSymmetrySVG(specType) + renderAparatVideoBlock('dghh9hf', 'اگه مفهوم تقارن مرکزی و محوری رو نفهمیدی این ویدیو رو ببین :');
+            showBox(box);
+        }
+    }
+
+    // ================= ۴. بشقاب شکسته =================
+    function resetPlate() {
+        document.getElementById('plateAngleInput').value = '';
+        const box = document.getElementById('plateResultBox');
+        box.classList.remove('show-anim');
+        box.style.display = 'none';
+        box.innerHTML = '';
+        document.getElementById('plateAngleInput').focus();
+    }
+
+    function renderBrokenPlateDiagram(alpha, n) {
+        const halfRad = (alpha * Math.PI) / 360;
+        const len = 78;
+        const vx = 110, vy = 42;
+        const lx = vx - len * Math.sin(halfRad);
+        const ly = vy + len * Math.cos(halfRad);
+        const rx = vx + len * Math.sin(halfRad);
+        const ry = vy + len * Math.cos(halfRad);
+
+        const arcR = 24;
+        const ax1 = vx - arcR * Math.sin(halfRad);
+        const ay1 = vy + arcR * Math.cos(halfRad);
+        const ax2 = vx + arcR * Math.sin(halfRad);
+        const ay2 = vy + arcR * Math.cos(halfRad);
+
+        const shardPath = `M ${lx.toFixed(1)},${ly.toFixed(1)} L ${vx},${vy} L ${rx.toFixed(1)},${ry.toFixed(1)} L ${(rx - 14).toFixed(1)},${(ry + 22).toFixed(1)} L ${(rx + 6).toFixed(1)},${(ry + 38).toFixed(1)} L ${(vx + 16).toFixed(1)},${(vy + 88).toFixed(1)} L ${(vx - 6).toFixed(1)},${(vy + 74).toFixed(1)} L ${(vx - 24).toFixed(1)},${(vy + 94).toFixed(1)} L ${(lx - 8).toFixed(1)},${(ly + 32).toFixed(1)} Z`;
+
+        const drawSides = n > 1500 ? 1500 : n;
+        const cx = 110, cy = 95, r = 68;
+        let pts = [];
+        for (let i = 0; i < drawSides; i++) {
+            const ang = -Math.PI / 2 + (2 * Math.PI * i) / drawSides;
+            pts.push(`${(cx + r * Math.cos(ang)).toFixed(2)},${(cy + r * Math.sin(ang)).toFixed(2)}`);
+        }
+
+        return `
+        <div class="visual-box">
+            <div class="plates-compare-grid">
+                <div class="plate-card">
+                    <div class="plate-card-title">تکه بشقاب شکسته (زاویه ${formatNum(alpha)}°)</div>
+                    <svg viewBox="0 0 220 175" width="100%" style="max-width: 195px; height: auto;">
+                        <path d="${shardPath}" fill="rgba(79, 70, 229, 0.12)" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M ${ax1.toFixed(1)},${ay1.toFixed(1)} A ${arcR} ${arcR} 0 0 0 ${ax2.toFixed(1)},${ay2.toFixed(1)}" fill="none" stroke="#e11d48" stroke-width="2"/>
+                        <text x="${vx}" y="${vy + 46}" text-anchor="middle" fill="#e11d48" font-size="13" font-weight="bold">${formatNum(alpha)}°</text>
+                    </svg>
+                </div>
+
+                <div class="plate-card">
+                    <div class="plate-card-title">بشقاب کامل بازسازی‌شده (${formatNum(n)} ضلعی)</div>
+                    <svg viewBox="0 0 220 175" width="100%" style="max-width: 195px; height: auto;">
+                        <polygon points="${pts.join(' ')}" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="${drawSides > 80 ? '1.3' : '2.4'}"/>
+                        <circle cx="${cx}" cy="${cy}" r="3.5" fill="#059669"/>
+                        <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">n = ${formatNum(n)}</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="visual-caption">
+                <i class="fa-solid fa-puzzle-piece" style="color: var(--primary); margin-left: 6px;"></i>
+                <strong>نتیجه بازسازی بشقاب:</strong><br>
+                چون هر زاویه داخلی این بشقاب منتظم برابر <b style="color:#e11d48;">${formatNum(alpha)} درجه</b> بوده، پس بشقاب اولیه به شکل یک <b style="color:#059669;">${getPersianPolygonName(n)}</b> بوده است.
+            </div>
+        </div>
+        `;
+    }
+
+    function calculateBrokenPlate() {
+        const raw = cleanNumber(document.getElementById('plateAngleInput').value);
+        const box = document.getElementById('plateResultBox');
+
+        const headerHTML = `
+            <div class="result-header">
+                <div class="result-title"><i class="fa-solid fa-check-double"></i> نتیجه و راه‌حل بشقاب شکسته:</div>
+                <button type="button" class="reset-btn" onclick="resetPlate()"><i class="fa-solid fa-rotate-right"></i> دوباره</button>
+            </div>
+        `;
+
+        const alpha = parseFloat(raw);
+        if (isNaN(alpha) || alpha < 60 || alpha >= 180) {
+            box.innerHTML = headerHTML + `<div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> زاویه داخلی یک چندضلعی منتظم باید عددی بین <b>۶۰</b> تا <b>کمتر از ۱۸۰ درجه</b> باشد (مثلاً 135).</div>`;
+            showBox(box);
+            return;
+        }
+
+        const coeff = Number((180 - alpha).toFixed(8));
+        const nExact = 360 / coeff;
+        const nRounded = Math.round(nExact);
+
+        if (Math.abs(nExact - nRounded) > 1e-6 || nRounded < 3) {
+            box.innerHTML = headerHTML + `
+                <div style="color:#e11d48;"><i class="fa-solid fa-triangle-exclamation"></i> با زاویه داخلی <b>${formatNum(alpha)} درجه</b>، چندضلعی منتظمی ساخته نمی‌شود!</div>
+                <div class="step-card">
+                    <strong>بررسی با معادله کتاب درسی:</strong><br>
+                    <div style="direction: ltr; text-align: center; font-weight: bold; margin-top: 6px; color: var(--primary);">
+                        180n - 360 = ${formatNum(alpha)}n <br>
+                        ${formatNum(coeff)}n = 360 <br>
+                        n = 360 ÷ ${formatNum(coeff)} = ${formatNum(nExact)}
+                    </div>
+                    <div style="margin-top: 8px; color: var(--text-dark);">چون تعداد اضلاع (<b>n</b>) باید یک <b>عدد طبیعی (صحیح)</b> باشد و ${formatNum(nExact)} عدد صحیح نیست، چنین بشقاب منتظمی وجود ندارد.</div>
+                </div>
+            `;
+            showBox(box);
+            return;
+        }
+
+        const solutionHTML = `
+            <div>تعداد اضلاع بشقاب کامل اولیه برابر است با:</div>
+            <div style="font-size: 26px; color: var(--success); text-align: center; font-weight: bold; margin: 10px 0;">
+                n = ${formatNum(nRounded)} (${getPersianPolygonName(nRounded)})
+            </div>
+            <div class="step-card">
+                <strong>راه‌حل تشریحی (روش معادله مجموع زوایای داخلی):</strong><br>
+                مجموع زوایای داخلی چندضلعی از دو راه مساوی هم قرار می‌گیرند:<br>
+                <div style="direction: ltr; text-align: center; font-weight: bold; margin-top: 8px; font-size: 15.5px; color: var(--primary); line-height: 2;">
+                    180n - 360 = ${formatNum(alpha)}n <br>
+                    ${formatNum(coeff)}n = 360 <br>
+                    n = ${formatNum(nRounded)}
+                </div>
+            </div>
+        `;
+
+        box.innerHTML = headerHTML + solutionHTML + renderBrokenPlateDiagram(alpha, nRounded) + renderAparatVideoBlock('xmpe0rt', 'اگه مفهوم راه حل بشقاب شکسته رو نفهمیدی این ویدیو رو ببین :');
+        showBox(box);
+    }
+</script>
+
+</body>
+</html>
